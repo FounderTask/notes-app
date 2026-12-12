@@ -1,5 +1,5 @@
 // Offline support for Lead Well: network first (so updates show up), cache as offline fallback.
-const VERSION = 'lw-1797062919481';
+const VERSION = 'lw-1797063860320';
 const FILES = ["./","./index.html","./manifest.json","./icon.svg","./icon-180.png","./icon-192.png","./icon-512.png"];
 self.addEventListener('install', e => { e.waitUntil(caches.open(VERSION).then(c => c.addAll(FILES))); self.skipWaiting(); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== VERSION).map(k => caches.delete(k))))); self.clients.claim(); });

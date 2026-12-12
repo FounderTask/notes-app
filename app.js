@@ -652,6 +652,26 @@ V.ideas = () => {
   <div class="callout warn"><strong>Not included on purpose</strong>Breath play, anything on the neck, and suspension. See "High-Risk Activities to Avoid" in Learn.</div>`;
 };
 
+/* ---------- Signals at a glance: a traffic-light infographic ---------- */
+function signalsGraphic() {
+  const sub = isSub();
+  const rows = [
+    ['g', 'Green', 'Keep going', sub ? 'Say it when you\'re loving it. It tells them you\'re all in.' : 'All good. Carry on, and keep watching.', '▶'],
+    ['y', 'Yellow', 'Ease off & check in', sub ? 'Say it the moment anything feels off. It slows things down without ending them.' : 'Slow down or lighten up, then ask: "What do you need?"', '❚❚'],
+    ['r', 'Red', 'Stop everything', sub ? 'Say it and everything stops. No explaining, no apologizing, ever.' : 'Stop at once. Release, cover, check in. Never question it.', '■']
+  ];
+  return `<div class="sig">
+    <div class="sig-head"><span>Signals at a glance</span><small>Say them out loud before every scene</small></div>
+    <div class="sig-body">
+      <div class="sig-light" aria-hidden="true">${rows.map(([c]) => `<i class="${c}"></i>`).join('')}</div>
+      <div class="sig-rows">${rows.map(([c, w, h, d, ic]) => `
+        <div class="sig-row ${c}"><div class="sig-ic">${ic}</div><div><b>${w}</b><strong>${h}</strong><p>${d}</p></div></div>`).join('')}</div>
+    </div>
+    <div class="sig-rule"><div class="sig-q">?</div><div><b>No clear answer = Red</b><p>Silence, a mumble, or a blank stare is never a yes.</p></div></div>
+    <div class="sig-nv">✋ <span><b>Can't speak?</b> Drop the ball, or tap twice. It means Red.</span></div>
+  </div>`;
+}
+
 /* ---------- Tools (screens live in tools.js) ---------- */
 V.tools = () => {
   if (S.sub) return TOOL_VIEWS[S.sub]();
@@ -661,7 +681,7 @@ V.tools = () => {
   <div class="list">${toolsFor().map(([id, e, t, d]) => `
     <div class="item" data-open-tool="${id}" data-replace="1"><div class="ic emoji">${e}</div>
     <div class="tx"><b>${t}</b><small>${d}</small></div><div class="chev">›</div></div>`).join('')}</div>
-  <div class="callout warn"><strong>Signals at a glance</strong>Green: keep going · Yellow: ease off and check in · Red: stop everything. No clear answer counts as red.</div>`;
+  ${signalsGraphic()}`;
 };
 
 /* ---------- Me ---------- */

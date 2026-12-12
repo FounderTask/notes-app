@@ -258,3 +258,30 @@
 
   .pair { display: flex; gap: 8px; align-items: flex-start; background: var(--panel3); border-radius: 10px; padding: 10px 12px; margin: 4px 0 10px; font-size: 14px; color: var(--muted); }
   .pair b { color: var(--text); } .pair small { display: block; font-size: 12px; margin-top: 2px; }
+
+  /* Signals at a glance */
+  .sig { margin: 18px 0 8px; border-radius: 22px; overflow: hidden; background: linear-gradient(160deg, #241f2e, #17141d); border: 1px solid var(--line); box-shadow: 0 10px 30px rgba(0,0,0,.35); }
+  .sig-head { padding: 16px 18px 6px; } .sig-head span { display: block; font-weight: 900; font-size: 20px; letter-spacing: .2px; }
+  .sig-head small { color: var(--muted); font-size: 13px; }
+  .sig-body { display: flex; gap: 14px; padding: 10px 16px 14px; align-items: stretch; }
+  .sig-light { flex: 0 0 52px; background: #0d0b11; border-radius: 26px; padding: 10px 0; display: flex; flex-direction: column; justify-content: space-around; align-items: center; border: 2px solid #2e2838; box-shadow: inset 0 2px 8px rgba(0,0,0,.6); }
+  .sig-light i { width: 34px; height: 34px; border-radius: 50%; display: block; }
+  .sig-light .g { background: radial-gradient(circle at 35% 35%, #b8f5cf, var(--green) 55%, #2f8a55); box-shadow: 0 0 18px var(--green), 0 0 4px var(--green); }
+  .sig-light .y { background: radial-gradient(circle at 35% 35%, #fff1b8, var(--yellow) 55%, #b48c1c); box-shadow: 0 0 18px var(--yellow), 0 0 4px var(--yellow); }
+  .sig-light .r { background: radial-gradient(circle at 35% 35%, #ffc1c1, var(--red) 55%, #a02525); box-shadow: 0 0 22px var(--red), 0 0 6px var(--red); animation: sigPulse 2.4s ease-in-out infinite; }
+  @keyframes sigPulse { 50% { box-shadow: 0 0 34px var(--red), 0 0 10px var(--red); } }
+  @media (prefers-reduced-motion: reduce) { .sig-light .r { animation: none; } }
+  .sig-rows { flex: 1; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+  .sig-row { display: flex; gap: 10px; align-items: flex-start; padding: 10px 12px; border-radius: 14px; border-left: 5px solid; }
+  .sig-row.g { background: rgba(111,207,151,.12); border-color: var(--green); } .sig-row.y { background: rgba(242,201,76,.12); border-color: var(--yellow); } .sig-row.r { background: rgba(235,87,87,.16); border-color: var(--red); }
+  .sig-ic { flex: 0 0 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; font-size: 11px; font-weight: 900; color: #15131a; margin-top: 2px; }
+  .sig-row.g .sig-ic { background: var(--green); } .sig-row.y .sig-ic { background: var(--yellow); } .sig-row.r .sig-ic { background: var(--red); }
+  .sig-row b { display: block; font-size: 12px; letter-spacing: 1.4px; text-transform: uppercase; }
+  .sig-row.g b { color: var(--green); } .sig-row.y b { color: var(--yellow); } .sig-row.r b { color: var(--red); }
+  .sig-row strong { display: block; font-size: 17px; font-weight: 800; margin-top: 1px; }
+  .sig-row p { margin: 3px 0 0; font-size: 13.5px; color: var(--muted); line-height: 1.35; }
+  .sig-rule { display: flex; gap: 12px; align-items: center; margin: 0 16px 12px; padding: 12px 14px; border-radius: 14px; background: var(--red); color: #fff; }
+  .sig-rule b { font-size: 16px; font-weight: 900; } .sig-rule p { margin: 2px 0 0; font-size: 13.5px; opacity: .92; }
+  .sig-q { flex: 0 0 34px; height: 34px; border-radius: 50%; background: rgba(255,255,255,.22); display: grid; place-items: center; font-weight: 900; font-size: 18px; }
+  .sig-nv { display: flex; gap: 10px; align-items: center; padding: 12px 18px 16px; font-size: 14px; color: var(--muted); border-top: 1px solid var(--line); }
+  .sig-nv b { color: var(--text); }

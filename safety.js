@@ -184,7 +184,7 @@ TOOLS.splice(2, 0, ['timer', '⏱️', 'Scene Timer', 'Quiet check-in nudges and
 TOOL_VIEWS.timer = () => {
   const t = D.sceneTimer, p = timerPrefs(), iosNote = platform() === 'ios';
   if (!t) return `
-    <p class="subtle" style="margin-top:4px">For the ${g('{dom}')}'s eyes only. It keeps time so you don't have to, and nudges you quietly, never often enough to pull you both out of the moment.</p>
+    <p class="subtle" style="margin-top:4px">${isSub() ? 'Keeps time for both of you.' : `For the ${g('{dom}')}'s eyes only.`} It keeps time so you don't have to, and nudges you quietly, never often enough to pull you both out of the moment.</p>
     <div class="card">
       <ul style="margin:0;padding-left:18px;font-size:15px">
         <li><b>Check-in nudge</b> every ${p.every ? p.every + ' minutes' : '… (off)'}: a soft glow on screen${iosNote ? '' : ' and a tiny buzz'}. A touch, a look, or a quiet "Color?" is enough.</li>

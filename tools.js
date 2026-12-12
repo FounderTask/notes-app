@@ -21,18 +21,18 @@ const inp = (attr, k, val, label, ph, type = 'text') => `<label class="f">${labe
 
 const TOOL_VIEWS = {
   negotiate: () => {
-    const n = D.neg, t = D.negText, cats = negList();
+    const n = D.neg, t = D.negText, cats = negList(), ME = myRole(), TH = otherRole(ME);
     const seg = `<div class="seg seg3" style="margin-top:4px">${[['mine', 'My list'], ['partner', 'Partner\'s list'], ['compare', 'Compare']].map(([k, l]) =>
       `<button class="${NEGTAB === k ? 'on' : ''}" data-negtab="${k}">${l}</button>`).join('')}</div>`;
     const list = who => Object.entries(cats).map(([cat, items]) => catBlock(cat, items, who, k => n[k]?.[who], k => D.negNote?.[k]?.[who])).join('');
-    const fields = who => `<div class="section-label">${who === 'd' ? 'In my own words' : 'In their own words'}</div><div class="card">${NEG_TEXT.map(f =>
+    const fields = who => `<div class="section-label">${who === ME ? 'In my own words' : 'In their own words'}</div><div class="card">${NEG_TEXT.map(f =>
       ta('negtext', `${who}_${f.id}`, t[`${who}_${f.id}`], f[who][0], f[who][1])).join('')}</div>`;
     const answered = who => Object.values(cats).flat().filter(k => n[k]?.[who]).length, total = Object.values(cats).flat().length;
 
     if (NEGTAB === 'mine') return `${seg}
-      <p class="subtle" style="margin-top:14px">Your side, as the ${g('{dom}')}. Every limit is here, not just your dynamics', so you can talk about all of it. Your limits matter as much as theirs. ${answered('d')} of ${total} answered. Tap a heading to fold it away.</p>
-      <div class="callout">${ANSWER_HELP.d}</div>
-      ${list('d')}${fields('d')}`;
+      <p class="subtle" style="margin-top:14px">Your side, as the ${ME === 'd' ? g('{dom}') : 'submissive'}. Every limit is here, not just your dynamics', so you can talk about all of it. ${ME === 'd' ? 'Your limits matter as much as theirs.' : 'Any "No" is final and never needs explaining.'} ${answered(ME)} of ${total} answered. Tap a heading to fold it away.</p>
+      <div class="callout">${ANSWER_HELP[ME]}</div>
+      ${list(ME)}${fields(ME)}`;
 
     if (NEGTAB === 'partner') {
       const got = D.partnerList?.receivedAt;
@@ -54,11 +54,11 @@ const TOOL_VIEWS = {
         ${LAST_LINK ? `<label class="f">Or copy this link</label><input type="text" readonly value="${esc(LAST_LINK)}" onclick="this.select()">` : ''}
       </div>
       <div class="card">
-        ${got ? `<b>✓ Answers received ${prettyDate(got)}</b><p style="margin:4px 0 0;font-size:14px;color:var(--muted)">${answered('s')} of ${total} answered. See them side by side in Compare.</p>`
-              : `<b>Waiting for their answers</b><p style="margin:4px 0 0;font-size:14px;color:var(--muted)">${answered('s') ? `${answered('s')} of ${total} filled in so far.` : 'Nothing yet.'}</p>`}
+        ${got ? `<b>✓ Answers received ${prettyDate(got)}</b><p style="margin:4px 0 0;font-size:14px;color:var(--muted)">${answered(TH)} of ${total} answered. See them side by side in Compare.</p>`
+              : `<b>Waiting for their answers</b><p style="margin:4px 0 0;font-size:14px;color:var(--muted)">${answered(TH) ? `${answered(TH)} of ${total} filled in so far.` : 'Nothing yet.'}</p>`}
         <button class="btn ghost" data-action="togetherToggle">${NEG_TOGETHER ? 'Hide their list' : 'Or fill in their list together on this phone'}</button>
       </div>
-      ${NEG_TOGETHER ? `<div class="callout">Hand them the phone. These are phrased for them. ${ANSWER_HELP.s}</div>${list('s')}${fields('s')}` : ''}`;
+      ${NEG_TOGETHER ? `<div class="callout">Hand them the phone. These are phrased for them. ${ANSWER_HELP[TH]}</div>${list(TH)}${fields(TH)}` : ''}`;
     }
 
     const lbl = v => v ? ANSWERS.find(a => a[0] === v)[1] : '—';
@@ -68,13 +68,13 @@ const TOOL_VIEWS = {
       ${Object.entries(cats).map(([cat, items]) => `
         <details class="ncat" open><summary><span>${cat}</span><small>${items.filter(it => n[it]?.d === 'no' || n[it]?.s === 'no').length} off limits</small></summary>
         <div class="card" style="padding:4px 16px;margin-top:8px">${items.map(it => `
-          <div class="neg-item"><div class="nm"><span>${esc(roleText(it, 'd'))}</span>${negStatus(n[it]?.d, n[it]?.s)}</div>
-          <div class="cmp"><span>You: <b>${lbl(n[it]?.d)}</b></span><span>Partner: <b>${lbl(n[it]?.s)}</b></span></div>${['d', 's'].filter(w => D.negNote?.[it]?.[w]).map(w => `<div class="cmp-note"><span style="color:${w === 'd' ? 'var(--accent)' : 'var(--green)'}">${w === 'd' ? 'Your note' : 'Their note'}:</span> ${esc(D.negNote[it][w])}</div>`).join('')}</div>`).join('')}
+          <div class="neg-item"><div class="nm"><span>${esc(roleText(it, ME))}</span>${negStatus(n[it]?.[ME], n[it]?.[TH])}</div>
+          <div class="cmp"><span>You: <b>${lbl(n[it]?.[ME])}</b></span><span>Partner: <b>${lbl(n[it]?.[TH])}</b></span></div>${[ME, TH].filter(w => D.negNote?.[it]?.[w]).map(w => `<div class="cmp-note"><span style="color:${w === ME ? 'var(--accent)' : 'var(--green)'}">${w === ME ? 'Your note' : 'Their note'}:</span> ${esc(D.negNote[it][w])}</div>`).join('')}</div>`).join('')}
         </div></details>`).join('')}
       <div class="section-label">In your own words</div>
-      ${NEG_TEXT.map(f => (t['d_' + f.id] || t['s_' + f.id]) ? `<div class="card"><b>${f.s[0].replace('Your ', '').replace(/^./, c => c.toUpperCase())}</b>
-        ${t['d_' + f.id] ? `<p style="margin:8px 0 0;font-size:15px"><span style="color:var(--accent)">You:</span> ${esc(t['d_' + f.id]).replace(/\n/g, '<br>')}</p>` : ''}
-        ${t['s_' + f.id] ? `<p style="margin:8px 0 0;font-size:15px"><span style="color:var(--green)">Partner:</span> ${esc(t['s_' + f.id]).replace(/\n/g, '<br>')}</p>` : ''}</div>` : '').join('') || '<p class="subtle">Nothing written yet.</p>'}
+      ${NEG_TEXT.map(f => (t[ME + '_' + f.id] || t[TH + '_' + f.id]) ? `<div class="card"><b>${f.s[0].replace('Your ', '').replace(/^./, c => c.toUpperCase())}</b>
+        ${t[ME + '_' + f.id] ? `<p style="margin:8px 0 0;font-size:15px"><span style="color:var(--accent)">You:</span> ${esc(t[ME + '_' + f.id]).replace(/\n/g, '<br>')}</p>` : ''}
+        ${t[TH + '_' + f.id] ? `<p style="margin:8px 0 0;font-size:15px"><span style="color:var(--green)">Partner:</span> ${esc(t[TH + '_' + f.id]).replace(/\n/g, '<br>')}</p>` : ''}</div>` : '').join('') || '<p class="subtle">Nothing written yet.</p>'}
       ${legacy.length ? `<div class="section-label">Notes from before</div><div class="card">${legacy.map(k => `<p style="margin:0 0 8px;font-size:15px"><span style="color:var(--muted)">${k}:</span> ${esc(t[k])}</p>`).join('')}</div>` : ''}
       <button class="btn danger" data-action="clearNeg">Clear both lists</button>`;
   },
@@ -104,9 +104,9 @@ const TOOL_VIEWS = {
     const a = D.after;
     return `
     <p class="subtle" style="margin-top:4px">Decide this ahead of time. Right after a scene, people often can't say what they need.</p>
-    <div class="section-label">Submissive</div>
+    <div class="section-label">Submissive${isSub() ? ' (you)' : ''}</div>
     <div class="card">${ta('after', 's_phys', a.s_phys, 'Physical', 'e.g. hold me, blanket, juice')}${ta('after', 's_emo', a.s_emo, 'Emotional', 'e.g. tell me I did well')}${ta('after', 's_avoid', a.s_avoid, 'Avoid afterward', 'e.g. jumping straight to phones')}</div>
-    <div class="section-label">Dominant</div>
+    <div class="section-label">Dominant${isSub() ? '' : ' (you)'}</div>
     <div class="card">${ta('after', 'd_phys', a.d_phys, 'Physical', 'e.g. cuddling, a shower together')}${ta('after', 'd_emo', a.d_emo, 'Emotional', 'e.g. hearing they enjoyed it')}${ta('after', 'd_avoid', a.d_avoid, 'Avoid afterward', 'e.g. being left alone right away')}</div>
     <div class="section-label">Next day</div>
     <div class="card">${ta('after', 'nextday', a.nextday, 'Our check-in plan', 'e.g. text in the morning, talk that evening')}${ta('after', 'drop', a.drop, 'What helps if one of us is in drop', 'e.g. comfort food, a movie, extra texts')}</div>`;

@@ -57,43 +57,54 @@ const KIND_LABEL = { p: '◐ Personal', q: '♡ With your partner' };
 
 /* ---------- personalized plan (built from the profile) ---------- */
 const dynById = id => DYNAMICS.find(x => x.id === id);
+/* Role: 'd' = learning to lead (dominant), 's' = learning to follow (submissive). Older accounts are 'd'. */
+const myRole = () => ((OB && OB.role) || D?.profile?.role) === 's' ? 's' : 'd';
+const otherRole = r => r === 'd' ? 's' : 'd';
+const RC = (r = myRole()) => ROLE_CONTENT[r];
+const isSub = () => myRole() === 's';
+const dynShort = d => (isSub() && SUB_DYN_SHORT[d.id]) || d.short;
+/* GENDER.d is always the dominant's wording form, GENDER.s the submissive's */
+const setGender = (me, them, r = myRole()) => { GENDER = r === 's' ? { d: formOf(them), s: formOf(me) } : { d: formOf(me), s: formOf(them) }; };
 const selDyns = () => (D.profile?.dyns?.length ? D.profile.dyns : ['explore']).map(dynById).filter(Boolean);
 const dynLabel = () => { const s = selDyns(); return s.map(d => d.emoji).join('') + ' ' + (s.length === 1 ? s[0].name : `${s.length} dynamics`); };
 
 /* Interleave each chosen dynamic's tasks (learn → practice → fuller session) and spread
    them evenly across the flexible days. Unused flexible days keep their core task. */
-function placeTasks(kind, slots) {
-  const pools = selDyns().map(d => (kind === 'p' ? d.personal : d.partner).map(t => ({ ...t, dyn: d.id })));
+function placeTasks(kind, slots, r) {
+  const pools = selDyns().map(d => { const x = RC(r).dyn(d.id); return (kind === 'p' ? x.personal : x.partner).map(t => ({ ...t, dyn: d.id })); });
   const seq = [];
   for (let i = 0; i < 3; i++) for (const pool of pools) if (pool[i]) seq.push(pool[i]);
   const picks = seq.slice(0, slots.length), m = picks.length, out = {};
   picks.forEach((t, i) => { out[slots[m === 1 ? 0 : Math.round(i * (slots.length - 1) / (m - 1))]] = t; });
   return out;
 }
-function plan() {
-  const k = JSON.stringify(D.profile);
-  if (plan.k !== k) { plan.k = k; plan.v = { p: placeTasks('p', P_SLOTS), q: placeTasks('q', Q_SLOTS) }; }
-  return plan.v;
+function plan(r = myRole()) {
+  const k = r + JSON.stringify(D.profile?.dyns);
+  plan.c ??= {};
+  return plan.c[k] ??= { p: placeTasks('p', P_SLOTS, r), q: placeTasks('q', Q_SLOTS, r) };
 }
 const gTask = t => ({ ...t, title: g(t.title), why: g(t.why), steps: t.steps.map(g), prompt: t.prompt && g(t.prompt), solo: t.solo && g(t.solo) });
 const gIdea = i => ({ ...i, title: g(i.title), desc: g(i.desc), steps: i.steps.map(g), safety: (i.safety || []).map(g) });
-function dayTasks(day) {
-  const base = DAYS[day - 1], pl = plan(), on = D.profile?.partner === 'onboard' ? PARTNER_ONBOARD[day] : null;
+function dayTasks(day, r = myRole()) {
+  const base = RC(r).days[day - 1], pl = plan(r), on = D.profile?.partner === 'onboard' ? RC(r).onboard[day] : null;
   const p = pl.p[day] ? { ...pl.p[day] } : { ...base.p };
   const q = pl.q[day] ? { ...pl.q[day] } : on?.q ? { ...base.q, ...on.q, partnerTailored: true } : { ...base.q };
   return { day, week: base.week, p: gTask(p), q: gTask(q) };
 }
 const tailoredList = () => DAYS.flatMap(b => { const t = dayTasks(b.day); return ['p', 'q'].filter(k => t[k].dyn || t[k].partnerTailored).map(k => ({ day: b.day, kind: k, ...t[k] })); });
 function mods() {   // modules for chosen dynamics slot in right after "Starting Small"
-  const list = [...MODULES], at = list.findIndex(x => x.id === 'starting') + 1;
-  list.splice(at, 0, ...selDyns().map(d => ({ ...d.module, mine: d })));
+  const sub = isSub();
+  const list = sub ? MODULES.flatMap(m => m.id === 'mindset' ? SUB_MODULES : [m]) : [...MODULES];
+  const at = list.findIndex(x => x.id === 'starting') + 1;
+  list.splice(at, 0, ...selDyns().map(d => ({ ...d.module, mine: d,
+    body: d.module.body + (sub && SUB_DYN_NOTES[d.id] ? `<h3>For you, as the submissive</h3>${SUB_DYN_NOTES[d.id]}` : '') })));
   return list;
 }
 const negList = () => negCats(selDyns().map(d => d.id));
 let NEGTAB = 'mine', NEG_TOGETHER = false, LAST_LINK = '', PENDING = null;   // Negotiate screen state
-const inviteLink = () => { const u = new URL('partner.html', location.href); u.hash = `k=${D.partnerKey}&d=${selDyns().map(d => d.id).filter(x => x !== 'explore').join(',')}&gd=${GENDER.d}&gs=${GENDER.s}${!getAcct()?.discreet && D.profile?.name ? `&n=${encodeURIComponent(D.profile.name)}` : ''}`; return u.href; };
-const ongoingP = () => [...ONGOING_P, ...selDyns().flatMap(d => d.ongoing.filter(t => t.type !== 'partner'))];
-const ongoingQ = () => [...ONGOING_Q, ...selDyns().flatMap(d => d.ongoing.filter(t => t.type === 'partner'))];
+const inviteLink = () => { const u = new URL('partner.html', location.href); u.hash = `k=${D.partnerKey}&as=${otherRole(myRole())}&d=${selDyns().map(d => d.id).filter(x => x !== 'explore').join(',')}&gd=${GENDER.d}&gs=${GENDER.s}${!getAcct()?.discreet && D.profile?.name ? `&n=${encodeURIComponent(D.profile.name)}` : ''}`; return u.href; };
+const ongoingP = () => [...RC().ongP, ...selDyns().flatMap(d => d.ongoing.filter(t => t.type !== 'partner'))];
+const ongoingQ = () => [...RC().ongQ, ...selDyns().flatMap(d => d.ongoing.filter(t => t.type === 'partner'))];
 const dateHash = () => [...today()].reduce((a, c) => a + c.charCodeAt(0), 0);
 const ongoingTask = kind => { const l = kind === 'p' ? ongoingP() : ongoingQ(); return gTask(l[dateHash() % l.length]); };
 
@@ -131,7 +142,7 @@ function startCreate() {
   let legacy = null; try { legacy = JSON.parse(localStorage.getItem(LEGACY)); } catch {}
   const p = legacy?.profile || {};
   OB = { mode: 'create', step: 1, legacy, name: p.name || '', gender: p.gender || blankG(), pgender: p.partnerGender || blankG(),
-    dyns: p.dyns || (p.dyn ? [p.dyn] : []), pw1: '', pw2: '', remember: true, adult: false, err: '' };
+    role: p.role || '', dyns: p.dyns || (p.dyn ? [p.dyn] : []), pw1: '', pw2: '', remember: true, adult: false, err: '' };
   render();
 }
 function startProfileEdit() {
@@ -178,7 +189,7 @@ function onboarding() {
     <button class="btn ghost" data-ob="restoreCancel">Back</button>`;
   else if (OB.step === 3) {
     const names = selDyns().map(d => `${d.emoji} ${d.name}`).join(', ');
-    GENDER = { d: formOf(D.profile?.gender), s: formOf(D.profile?.partnerGender) };
+    setGender(D.profile?.gender, D.profile?.partnerGender);
     html = `
     <div style="font-size:44px">💌</div>
     <div class="big-title" style="font-size:28px">Invite your partner</div>
@@ -207,7 +218,7 @@ function onboarding() {
     html = `
     ${create ? `<img src="icon.svg" class="logo" alt="">` : `<button class="back-link" data-ob="back">‹ Back</button>`}
     <div class="big-title" style="font-size:30px">${create ? 'Create your account' : 'Edit your profile'}</div>
-    ${create ? `<p class="subtle">Lead Well helps you build confidence as a dominant, one small step a day, with your partner's safety at the center. Everything stays on this phone, locked with your password.</p>` : ''}
+    ${create ? `<p class="subtle">Lead Well helps you build confidence in D/s, as the one who leads or the one who follows, one small step a day, with safety at the center. Everything stays on this phone, locked with your password.</p>` : ''}
     ${create && platform() === 'ios' && isStandalone() ? `<div class="card hero-q" style="margin-top:6px"><b>Already made an account in Safari?</b>
       <p style="font-size:14px;margin:6px 0 0">On iPhone the Home Screen icon can't see it. In Safari, open ${appName()} → <b>Me → Add to Home Screen</b> → <b>Copy my account</b>, then come back here.</p>
       <button class="btn green" data-ob="paste">Paste my account from Safari</button>
@@ -215,6 +226,12 @@ function onboarding() {
     </div>` : ''}
     ${create && platform() === 'ios' && !isStandalone() ? `<div class="callout"><strong>Tip: add it to your Home Screen first</strong>On iPhone, the Home Screen icon keeps its own storage, separate from Safari. Add ${appName()} to your Home Screen now (Share → Add to Home Screen) and create your account from the icon, so everything lives in one place.</div>` : ''}
     ${create && OB.legacy ? `<div class="callout good"><strong>We found your progress from before</strong>It'll be kept and locked with your new password.</div>` : ''}
+    ${create ? `<div class="section-label" style="margin-left:0">I'm learning to…</div>
+    ${[['d', '🧭', 'Lead', 'I want to be the dominant, and take the lead safely.'], ['s', '🕊️', 'Follow', 'I want to be the submissive, and let go with confidence.']].map(([r, e, n, d]) => `
+      <button class="opt ${OB.role === r ? 'on' : ''}" data-ob-role="${r}" aria-pressed="${OB.role === r}">
+        <span class="opt-emoji">${e}</span><span class="opt-tx"><b>${n}</b><small>${d}</small></span><span class="opt-check">${OB.role === r ? '✓' : ''}</span>
+      </button>`).join('')}
+    <p style="margin:8px 0 0;font-size:13px;color:var(--muted)">Your partner can use Lead Well too, from the other side. Your partner tasks match theirs day by day.</p>` : ''}
     <label class="f">Your name <span style="opacity:.7">(or a nickname)</span></label>
     <input type="text" data-ob-in="name" maxlength="30" placeholder="What should we call you?" value="${esc(OB.name)}" autocomplete="nickname">
     ${genderPicker('me', OB.gender, 'Your gender identity', '')}
@@ -224,7 +241,7 @@ function onboarding() {
     <p class="subtle" style="margin-top:0;font-size:14px">Choose all that apply. Your daily tasks and lessons are tailored to them. You can change this any time.</p>
     ${DYNAMICS.map(d => { const on = OB.dyns.includes(d.id); return `
       <button class="opt ${on ? 'on' : ''}" data-ob-dyn="${d.id}" aria-pressed="${on}">
-        <span class="opt-emoji">${d.emoji}</span><span class="opt-tx"><b>${d.name}</b><small>${d.short}</small></span><span class="opt-check">${on ? '✓' : ''}</span>
+        <span class="opt-emoji">${d.emoji}</span><span class="opt-tx"><b>${d.name}</b><small>${dynShort(d)}</small></span><span class="opt-check">${on ? '✓' : ''}</span>
       </button>`; }).join('')}
     ${create ? `
     <div class="section-label" style="margin-left:0">Choose a password</div>
@@ -262,8 +279,9 @@ function onboarding() {
   }
   $('#app').innerHTML = `<div class="onboard fade" style="justify-content:flex-start">${html}</div>`;
 }
-const profileFromOB = () => ({ ...(D?.profile || {}), name: OB.name, gender: OB.gender.id ? OB.gender : null, partnerGender: OB.pgender.id ? OB.pgender : null, dyns: OB.dyns });
+const profileFromOB = () => ({ ...(D?.profile || {}), role: myRole(), name: OB.name, gender: OB.gender.id ? OB.gender : null, partnerGender: OB.pgender.id ? OB.pgender : null, dyns: OB.dyns });
 function validateProfile() {
+  if (OB.mode === 'create' && !OB.role) return 'Choose whether you\'re learning to lead or to follow.';
   if (!OB.name) return 'Add a name or nickname.';
   if (!OB.gender.id) return 'Choose your gender identity (or "Prefer not to say").';
   for (const gd of [OB.gender, OB.pgender]) if (gd.id && !GENDERS.find(x => x[0] === gd.id)[2] && !gd.form) return 'Choose which wording fits best.';
@@ -290,7 +308,7 @@ async function createAccount() {
 }
 $('#app').addEventListener('click', e => {
   if (!OB) return;
-  const el = e.target.closest('[data-ob],[data-ob-dyn],[data-g]'); if (!el) return;
+  const el = e.target.closest('[data-ob],[data-ob-dyn],[data-ob-role],[data-g]'); if (!el) return;
   const ds = el.dataset;
   if (ds.obDyn) {
     const id = ds.obDyn;
@@ -299,6 +317,7 @@ $('#app').addEventListener('click', e => {
     document.querySelectorAll('[data-ob-dyn]').forEach(b => { const on = OB.dyns.includes(b.dataset.obDyn); b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); b.querySelector('.opt-check').textContent = on ? '✓' : ''; });
     return;
   }
+  if (ds.obRole) { OB.role = ds.obRole; const y = scrollY; onboarding(); window.scrollTo(0, y); return; }
   if (ds.g) {
     const gd = ds.g === 'me' ? OB.gender : OB.pgender;
     if (ds.gid) { const same = gd.id === ds.gid; gd.id = same ? '' : ds.gid; gd.form = same ? '' : (GENDERS.find(x => x[0] === ds.gid)[2] || ''); if (ds.gid !== 'self') gd.text = ''; }
@@ -328,7 +347,7 @@ $('#app').addEventListener('click', e => {
   if (ds.ob === 'toInstall') { if (isStandalone()) { D.installAck = true; save(); finishSetup(); } else { OB.step = 4; render(); window.scrollTo(0, 0); } return; }
   if (ds.ob === 'installed') { if (needsTransfer() && !D.transferAt) { toast('Tap "Copy my account" first'); return; } D.installAck = true; save(); finishSetup(); return; }
   if (ds.ob === 'laterInstall') { finishSetup(); return; }   // the Today banner keeps reminding until it's done
-  if (ds.ob === 'next') { OB.err = validateProfile(); if (OB.err) { onboarding(); return; } OB.step = 2; GENDER = { d: formOf(OB.gender), s: formOf(OB.pgender) }; render(); window.scrollTo(0, 0); return; }
+  if (ds.ob === 'next') { OB.err = validateProfile(); if (OB.err) { onboarding(); return; } OB.step = 2; setGender(OB.gender, OB.pgender); render(); window.scrollTo(0, 0); return; }
   if (ds.ob === 'back') { if (OB.step === 2) OB.step = 1; else { OB = null; go('me'); return; } render(); return; }
   if (ds.ob === 'finish') {
     const wasEdit = OB.mode === 'edit', changed = wasEdit && JSON.stringify(D.profile.dyns) !== JSON.stringify(OB.dyns);
@@ -410,6 +429,7 @@ function taskCard(t, { day, kind, mode }) {
     </div>
     <p style="margin:14px 0 4px;color:var(--muted);font-size:15px">${esc(t.why)}</p>
     <ol class="steps">${t.steps.map(s => `<li>${esc(s)}</li>`).join('')}</ol>
+    ${kind === 'q' && typeof day === 'number' ? `<div class="pair">↔ <span>${isSub() ? `Your ${esc(g('{dom}'))}'s side today` : 'Your partner\'s side today'}: <b>${esc(dayTasks(day, otherRole(myRole())).q.title)}</b><small>If they use Lead Well too and are on Day ${day}.</small></span></div>` : ''}
     ${kind === 'q' && !rec && !readOnly ? `<div class="callout good"><strong>Only with their consent</strong>Ask first. If your partner isn't up for it today, that's a complete answer. Tap "Not today", and your day still counts.</div>` : ''}
     ${mod || t.tool ? `<div style="display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 4px">
       ${mod ? `<button class="btn ghost sm" data-open-module="${mod.id}">📖 ${esc(mod.title)}</button>` : ''}
@@ -458,12 +478,12 @@ V.today = () => {
 
   return `
   <div class="big-title">${hi}${D.profile?.name ? ', ' + esc(D.profile.name) : ''}</div>
-  <p class="subtle"><span class="dyn-chip" data-action="editProfile">${dynLabel()}</span><br>${prettyDate(today())}${nd ? ` · Week ${curWeek}: ${WEEKS[curWeek - 1].title}` : ''}</p>
+  <p class="subtle"><span class="dyn-chip" data-action="editProfile">${dynLabel()}</span><br>${prettyDate(today())}${nd ? ` · Week ${curWeek}: ${RC().weeks[curWeek - 1].title}` : ''}</p>
   ${nd ? `<div class="week-dots">${weekDays.map(b => `<i class="${isComplete(b.day) ? 'done' : b.day === nd ? 'now' : ''}"></i>`).join('')}</div>` : ''}
   ${todayBanners()}
 
   <div class="card">
-    <b>How confident do you feel as a leader today?</b>
+    <b>How confident do you feel ${isSub() ? 'in your submission' : 'as a leader'} today?</b>
     <div class="scale">${[['😟', 'Shaky'], ['😕', 'Unsure'], ['😐', 'Okay'], ['🙂', 'Good'], ['😎', 'Strong']].map(([e, l], i) =>
       `<button data-mood="${i + 1}" class="${m === i + 1 ? 'on' : ''}">${e}<span>${l}</span></button>`).join('')}</div>
   </div>
@@ -486,7 +506,7 @@ V.path = () => {
     const day = +S.sub, t = dayTasks(day);
     const open = isComplete(day) || (day === nd && !fin);
     return `
-    <div class="eyebrow" style="margin-top:4px">Week ${t.week} · ${WEEKS[t.week - 1].title}</div>
+    <div class="eyebrow" style="margin-top:4px">Week ${t.week} · ${RC().weeks[t.week - 1].title}</div>
     <div class="big-title" style="font-size:28px">Day ${day}</div>
     ${open ? '' : `<div class="callout"><strong>Unlocks tomorrow</strong>One day at a time gives each practice time to sink in. Here's a preview.</div>`}
     ${taskCard(t.p, { day, kind: 'p', mode: open ? 'path' : 'preview' })}
@@ -495,9 +515,9 @@ V.path = () => {
   const names = selDyns().map(d => `${d.emoji} ${d.name}`).join(', ');
   return `
   <div class="big-title">Your Path</div>
-  <p class="subtle">30 days, two tasks a day, tailored for ${names}.</p>
+  <p class="subtle">30 days, two tasks a day, tailored for ${names}${isSub() ? ', from the submissive\'s side' : ''}. Each day's partner task matches your partner's for the same day, if they use Lead Well too.</p>
   <div class="progress"><div style="width:${completeCount() / 30 * 100}%"></div></div>
-  ${WEEKS.map(w => `
+  ${RC().weeks.map(w => `
     <div class="section-label">Week ${w.n} · ${w.title}</div>
     <p style="font-size:14px;color:var(--muted);margin:0 4px 6px">${w.blurb}</p>
     <div class="list">${DAYS.filter(b => b.week === w.n).map(b => {
@@ -607,7 +627,7 @@ V.ideas = () => {
     .filter(i => { const r = ideaRec(i.id); return IF.status === 'all' || (IF.status === 'todo' && !r.tries.length) || (IF.status === 'tried' && r.tries.length) || (IF.status === 'fav' && r.fav); })
     .sort((a, b) => a.level - b.level || Object.keys(IDEA_CATS).indexOf(a.cat) - Object.keys(IDEA_CATS).indexOf(b.cat));
   const triedN = IDEAS.filter(i => ideaRec(i.id).tries.length).length;
-  return `
+  return `${isSub() ? `<div class="callout" style="margin-top:4px"><strong>Written from the leading side</strong>Each idea describes what your ${esc(g('{dom}'))} does. Use them to find what you'd love, then suggest it. Check them off and note how it felt for you.</div>` : ''}
   <div class="big-title">Ideas</div>
   <p class="subtle">Hands-on things to try together, from gentle to intense. Only ever what you've both said yes to.</p>
   <div class="progress"><div style="width:${triedN / IDEAS.length * 100}%"></div></div>
@@ -662,7 +682,7 @@ V.me = () => {
   <div class="card">
     <div class="eyebrow">Your dynamics</div>
     ${sel.map(d => `<div class="row" style="align-items:flex-start;margin-top:10px"><div style="flex:0;font-size:28px;line-height:1.1">${d.emoji}</div>
-      <div><b>${d.name}</b><p style="margin:2px 0 0;font-size:13.5px;color:var(--muted)">${d.short}</p></div></div>`).join('')}
+      <div><b>${d.name}</b><p style="margin:2px 0 0;font-size:13.5px;color:var(--muted)">${dynShort(d)}</p></div></div>`).join('')}
     <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:12px">${focus.map(f => `<span class="tag solo">${f}</span>`).join('')}</div>
     <p style="margin:12px 0 0;font-size:14px;color:var(--muted)">You: ${esc(genderLabel(D.profile?.gender))} · Partner: ${esc(genderLabel(D.profile?.partnerGender))}</p>
     <label class="f">Where are you with your partner?</label>
@@ -721,7 +741,7 @@ const TITLES = { today: 'Today', path: 'Path', ideas: 'Ideas', learn: 'Learn', t
 function render() {
   if (OB) return onboarding();
   if (!D) return loginScreen();
-  GENDER = { d: formOf(D.profile?.gender), s: formOf(D.profile?.partnerGender) };
+  setGender(D.profile?.gender, D.profile?.partnerGender);
   $('#topbar').style.display = ''; $('#tabbar').style.display = '';
   let small = '';
   if (S.sub) {
@@ -820,11 +840,12 @@ $('#app').addEventListener('click', e => {
     case 'togetherToggle': NEG_TOGETHER = !NEG_TOGETHER; render(); break;
     case 'dismissImport': PENDING = null; render(); break;
     case 'importPartner': {
-      for (const k in D.neg) delete D.neg[k].s;
-      for (const k in D.negNote) delete D.negNote[k].s;
-      for (const [k, v] of Object.entries(PENDING.n || {})) if (typeof v === 'string' && v) (D.negNote[k] ??= {}).s = v.slice(0, 1000);
-      for (const [k, v] of Object.entries(PENDING.a || {})) if (['yes', 'curious', 'maybe', 'no'].includes(v)) (D.neg[k] ??= {}).s = v;
-      for (const f of NEG_TEXT) D.negText['s_' + f.id] = String(PENDING.t?.[f.id] || '').slice(0, 4000);
+      const TH = otherRole(myRole());
+      for (const k in D.neg) delete D.neg[k][TH];
+      for (const k in D.negNote) delete D.negNote[k][TH];
+      for (const [k, v] of Object.entries(PENDING.n || {})) if (typeof v === 'string' && v) (D.negNote[k] ??= {})[TH] = v.slice(0, 1000);
+      for (const [k, v] of Object.entries(PENDING.a || {})) if (['yes', 'curious', 'maybe', 'no'].includes(v)) (D.neg[k] ??= {})[TH] = v;
+      for (const f of NEG_TEXT) D.negText[TH + '_' + f.id] = String(PENDING.t?.[f.id] || '').slice(0, 4000);
       D.partnerList = { ...(D.partnerList || {}), receivedAt: today(), answeredAt: PENDING.at || null };
       PENDING = null; NEGTAB = 'compare'; save(); toast('Their answers were added ✓'); render(); break;
     }

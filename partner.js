@@ -9,12 +9,14 @@ function toast(msg) { const t = $('#toast'); t.textContent = msg; t.classList.ad
 const params = new URLSearchParams(location.hash.slice(1));
 const LINK_KEY = params.get('k');
 const INVITER = (params.get('n') || '').slice(0, 30);
+const AS = params.get('as') === 'd' ? 'd' : 's';   // which side this partner answers for (sent by a submissive: 'd')
 const okForm = f => ['f', 'm', 'n'].includes(f) ? f : 'n';
 const dyns = (params.get('d') || '').split(',').filter(id => DYNAMICS.some(d => d.id === id));
 const cats = negCats(dyns), keys = Object.values(cats).flat();
 let P; try { P = JSON.parse(localStorage.getItem(PKEY)) || {}; } catch { P = {}; }
 P.a ??= {}; P.t ??= {}; P.n ??= {};
-GENDER = { d: okForm(params.get('gd')), s: okForm(P.form || params.get('gs')) };
+GENDER = { d: okForm(params.get('gd')), s: okForm(params.get('gs')) };
+if (P.form) GENDER[AS] = okForm(P.form);
 const save = () => localStorage.setItem(PKEY, JSON.stringify(P));
 let REPLY = '';
 
@@ -25,7 +27,7 @@ function render() {
   <div class="fade">
     <img src="icon.svg" alt="" style="width:56px;height:56px;border-radius:16px">
     <div class="big-title" style="font-size:30px;margin-top:12px">Your list</div>
-    <p class="subtle" style="font-size:16px">${INVITER ? `<b style="color:var(--text)">${esc(INVITER)}</b> is` : 'Your partner is'} learning to lead with care, and wants to know what <em>you</em> want: your yes, your maybe, and your no.</p>
+    <p class="subtle" style="font-size:16px">${INVITER ? `<b style="color:var(--text)">${esc(INVITER)}</b> is` : 'Your partner is'} ${AS === 'd' ? 'exploring submission with you, and wants to know what <em>you</em> want as the one who leads' : 'learning to lead with care, and wants to know what <em>you</em> want'}: your yes, your maybe, and your no.</p>
     ${dyns.length ? `<div class="card" style="padding:14px 16px"><div class="eyebrow">Set up for you</div><p style="margin:6px 0 0;font-size:15px">You're exploring ${dyns.map(id => { const d = DYNAMICS.find(x => x.id === id); return `<b>${d.emoji} ${d.name}</b>`; }).join(' + ')} together. Those questions come first, then everything else, so you can talk about all of it.</p></div>` : ''}
     <div class="card">
       <ul style="margin:0;padding-left:18px;font-size:15px">
@@ -37,16 +39,16 @@ function render() {
       </ul>
     </div>
     <label class="f" style="margin-top:0">Word your list for me as</label>
-    <div class="chip-wrap">${FORMS.map(([f, l]) => `<button class="chip ${GENDER.s === f ? 'on' : ''}" data-form="${f}">${l}</button>`).join('')}</div>
-    <div class="callout">${ANSWER_HELP.s}</div>
+    <div class="chip-wrap">${FORMS.map(([f, l]) => `<button class="chip ${GENDER[AS] === f ? 'on' : ''}" data-form="${f}">${l}</button>`).join('')}</div>
+    <div class="callout">${ANSWER_HELP[AS]}</div>
     <div class="progress"><div style="width:${n / keys.length * 100}%"></div></div>
     <p style="margin:0;font-size:13px;color:var(--muted)">${n} of ${keys.length} answered</p>
 
     <p style="font-size:14px;color:var(--muted)">It's a long list on purpose, so you can cover everything. Tap a heading to fold it away. Skip anything you're not ready to answer.</p>
-    ${Object.entries(cats).map(([cat, items]) => catBlock(cat.replace(' · your dynamic', ''), items, 's', k => P.a[k], k => P.n[k])).join('')}
+    ${Object.entries(cats).map(([cat, items]) => catBlock(cat.replace(' · your dynamic', ''), items, AS, k => P.a[k], k => P.n[k])).join('')}
 
     <div class="section-label">In your own words</div>
-    <div class="card">${NEG_TEXT.map(f => `<label class="f">${f.s[0]}</label><textarea data-t="${f.id}" placeholder="${esc(f.s[1])}">${esc(P.t[f.id])}</textarea>`).join('')}</div>
+    <div class="card">${NEG_TEXT.map(f => `<label class="f">${g(f[AS][0])}</label><textarea data-t="${f.id}" placeholder="${esc(g(f[AS][1]))}">${esc(P.t[f.id])}</textarea>`).join('')}</div>
 
     <div class="card hero-q">
       <div class="eyebrow eq">♡ When you're ready</div>
@@ -62,7 +64,7 @@ function render() {
 document.addEventListener('click', async e => {
   if (negListClick(e)) return;
   const fb = e.target.closest('[data-form]');
-  if (fb) { P.form = fb.dataset.form; GENDER.s = P.form; save(); const y = scrollY; render(); window.scrollTo(0, y); return; }
+  if (fb) { P.form = fb.dataset.form; GENDER[AS] = P.form; save(); const y = scrollY; render(); window.scrollTo(0, y); return; }
   const b = e.target.closest('[data-ans]');
   if (b) {
     const k = b.dataset.ans; P.a[k] = P.a[k] === b.dataset.v ? '' : b.dataset.v; save();

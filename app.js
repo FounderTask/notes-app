@@ -576,7 +576,8 @@ const FEEL = [['😟', 'Not good'], ['😕', 'Meh'], ['😐', 'Okay'], ['🙂', 
 const AGAIN = { yes: 'Yes, definitely', changes: 'Maybe, with changes', no: 'Not for us' };
 const ideaSet = () => isSub() ? SUB_IDEAS : IDEAS;
 const ideaRec = id => D.ideas[id] || { fav: false, tries: [] };
-const fmtMin = m => m >= 10080 ? 'a week' : m >= 2880 ? `${Math.round(m / 1440)} days` : m >= 480 ? 'all day' : m >= 60 ? `~${+(m / 60).toFixed(1)} hr` : `~${m} min`;
+const fmtMin = m => m >= 20160 ? `${Math.round(m / 10080)} weeks` : m >= 10080 ? 'a week' : m >= 2880 ? `${Math.round(m / 1440)} days` : m >= 480 ? 'all day' : m >= 60 ? `~${+(m / 60).toFixed(1)} hr` : `~${m} min`;
+const ideaTime = it => fmtMin(it.min) + (it.daily ? ' a day' : '');   // daily rituals show their per-day time
 const lvlDots = l => `<span class="lvl l${l}">${'●'.repeat(l)}${'○'.repeat(3 - l)}</span> ${LEVELS[l]}`;
 function ideaDetail(it) {
   const r = ideaRec(it.id), c = IDEA_CATS[it.cat], mod = it.module && mods().find(x => x.id === it.module);
@@ -587,7 +588,7 @@ function ideaDetail(it) {
   <div class="row" style="align-items:flex-start"><div class="big-title" style="font-size:28px">${esc(it.title)}</div>
     <button class="fav-btn ${r.fav ? 'on' : ''}" data-fav="${it.id}" aria-label="Favorite">${r.fav ? '★' : '☆'}</button></div>
   <div style="display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 4px">
-    <span class="tag time">${lvlDots(it.level)}</span><span class="tag time">⏱ ${fmtMin(it.min)}</span>
+    <span class="tag time">${lvlDots(it.level)}</span><span class="tag time">⏱ ${ideaTime(it)}</span>
     ${it.dyns.filter(d => mine.has(d)).map(d => `<span class="tag mine">${dynById(d).emoji} ${dynById(d).name}</span>`).join('')}
     ${r.tries.length ? `<span class="tag partner">✓ Tried ${r.tries.length}×</span>` : ''}
   </div>
@@ -646,7 +647,7 @@ V.ideas = () => {
   ${list.length ? `<div class="list">${list.map(i => { const r = ideaRec(i.id), c = IDEA_CATS[i.cat]; return `
     <div class="item" data-idea="${i.id}">
       <div class="ic emoji ${r.tries.length ? 'done' : ''}">${r.tries.length ? '✓' : c.emoji}</div>
-      <div class="tx"><b>${esc(g(i.title))}${r.fav ? ' <span style="color:var(--yellow)">★</span>' : ''}</b><small>${lvlDots(i.level)} · ${fmtMin(i.min)}${r.tries.length ? ` · tried ${r.tries.length}×` : ''}</small></div>
+      <div class="tx"><b>${esc(g(i.title))}${r.fav ? ' <span style="color:var(--yellow)">★</span>' : ''}</b><small>${lvlDots(i.level)} · ${ideaTime(i)}${r.tries.length ? ` · tried ${r.tries.length}×` : ''}</small></div>
       <div class="chev">›</div></div>`; }).join('')}</div>`
     : `<p class="subtle" style="text-align:center;margin-top:24px">Nothing here with these filters.</p>`}
   <div class="callout warn"><strong>Not included on purpose</strong>Breath play, anything on the neck, and suspension. See "High-Risk Activities to Avoid" in Learn.</div>`;

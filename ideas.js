@@ -138,7 +138,7 @@ const IDEAS = [
 
   // ----- Primal -----
   { id: 'chase', cat: 'primal', level: 2, min: 10, dyns: ['primal'], title: `Chase and catch`, module: 'dyn-primal',
-    desc: `A playful chase around a safe space that ends with you catching them.`,
+    desc: `A chase around the house that ends with you catching them.`,
     steps: [`Clear the space of hazards first.`, `Give them a head start. Stalk slowly, then chase.`, `Catch them gently. Hold them, growl, then let them go or continue.`],
     safety: [`Clear floors, no stairs, no glass.`, `Tap-out = stop instantly.`, `Socks on slippery floors are a fall risk. Go barefoot.`] },
   { id: 'playful-pin', cat: 'primal', level: 2, min: 10, dyns: ['primal', 'scene'], title: `Playful pin`, module: 'dyn-primal',
@@ -785,11 +785,11 @@ IDEAS.push(
     desc: `They polish your shoes or boots at your feet while you watch.`,
     steps: [`Set out the polish and cloth.`, `Have them kneel and work slowly.`, `Inspect the result and praise the detail.`] },
   { id: 'hair-wash', cat: 'service', level: 1, min: 20, dyns: ['service', 'caregiver'], title: `Wash my hair`,
-    desc: `They wash, condition, and dry your hair, slowly and carefully.`,
+    desc: `They wash, condition, and dry your hair while you lie back and enjoy it.`,
     steps: [`Lean back over the bath or sink.`, `Guide them on temperature and pressure.`, `Let them dry and brush it.`] },
   // Sensation
   { id: 'vampire-gloves', cat: 'sensation', level: 2, min: 15, dyns: ['sensation'], title: `Vampire gloves`,
-    desc: `Gloves with tiny blunt spikes. Stroking feels prickly, pressing feels sharp, and it never breaks skin when used gently.`,
+    desc: `Gloves with tiny blunt spikes. Stroking feels prickly, pressing feels sharp.`,
     steps: [`Test on your own forearm first.`, `Start with the lightest strokes on the back and thighs.`, `Add pressure slowly, checking in.`],
     safety: [`Avoid the face and genitals.`, `Don't drag hard: that can scratch.`] },
   { id: 'real-wax', cat: 'sensation', level: 3, min: 30, dyns: ['sensation'], title: `Wax from close up`,
@@ -809,13 +809,13 @@ IDEAS.push(
     desc: `A bar between the ankles keeps legs apart, leaving them open and exposed.`,
     steps: [`Use padded cuffs and an adjustable bar.`, `Start with it short, and widen only as comfortable.`, `Check their hips and knees often.`],
     safety: [`Hips can strain quickly. Keep the first try short.`, `Quick release, shears nearby, never left alone.`] },
-  { id: 'chest-harness', cat: 'restraint', level: 3, min: 45, dyns: ['scene'], title: `A simple chest harness`,
-    desc: `A decorative rope harness around the torso, learned properly from a reputable source. Beautiful, snug, and grounding.`,
+  { id: 'chest-harness', cat: 'restraint', level: 3, min: 45, dyns: ['scene'], title: `Chest harness`,
+    desc: `A decorative rope harness around the torso. Beautiful, snug, and grounding.`,
     steps: [`Learn it from a reputable course or book, and practice on a pillow first.`, `Tie it snug, not tight. They must breathe deeply with ease.`, `Check breathing and sensation constantly.`],
     safety: [`Nothing around the neck, ever.`, `Shortness of breath, numbness, or tingling means untie at once.`, `Safety shears within reach. No suspension.`] },
   // Impact
-  { id: 'cane-intro', cat: 'impact', level: 3, min: 30, dyns: ['sensation'], title: `An introduction to the cane`,
-    desc: `The cane is one of the most intense impact tools. Learn it slowly, after plenty of experience with hands and paddles.`,
+  { id: 'cane-intro', cat: 'impact', level: 3, min: 30, dyns: ['sensation'], title: `The cane`,
+    desc: `The most intense of the impact tools: a sharp, deep sting that leaves lines.`,
     steps: [`Practice your aim on a pillow until every strike lands where you mean.`, `Warm up fully by hand first.`, `Start with very light taps on the fleshy bottom only, a few at a time.`, `Check in after every strike.`],
     safety: [`Canes cut and bruise easily. Light is still intense.`, `Never the spine, kidneys, tailbone, or backs of the knees.`, `Agree in advance how much marking is okay.`] },
   { id: 'spanking-marathon', cat: 'impact', level: 3, min: 40, dyns: ['sensation', 'scene'], title: `A long hand spanking`,
@@ -848,11 +848,11 @@ IDEAS.push(
     steps: [`Choose a well-fitted, body-safe device together.`, `Start with a few hours before trying a weekend.`, `Agree how the key can be accessed in an emergency.`, `Check in morning and night.`],
     safety: [`Remove it at once for pain, swelling, numbness, or skin damage.`, `Keep it clean, and the spare key easy to reach.`] },
   { id: 'denial-fortnight', cat: 'intimate', level: 3, min: 20160, dyns: ['scene', 'protocol'], title: `Two weeks of denial`,
-    desc: `No orgasm for two weeks without permission, with regular teasing. Only after a week went well.`,
+    desc: `No orgasm for two weeks without permission, with regular teasing.`,
     steps: [`Agree the rules and how it can end early.`, `Tease regularly, check in daily.`, `Make the release a real event.`],
     safety: [`It should stay exciting, not distressing.`] },
   { id: 'objectification', cat: 'intimate', level: 3, min: 30, dyns: ['scene'], title: `Used for your pleasure`,
-    desc: `A negotiated scene where they're treated as an object for your pleasure. Intense, and only for those who've asked for it.`,
+    desc: `A scene where they're treated as an object for your pleasure.`,
     steps: [`Negotiate in detail out of role: words, acts, limits.`, `Agree a safeword separate from the scene.`, `Check in nonverbally throughout.`, `Long aftercare, and a next-day check-in.`],
     safety: [`Drop can be strong. Plan the next day too.`] },
   // Verbal
@@ -865,7 +865,7 @@ IDEAS.push(
     safety: [`Don't make it a problem for them at work or near others.`] },
   // Roleplay
   { id: 'cnc-scene', cat: 'roleplay', level: 3, min: 45, dyns: ['scene'], title: `A consensual non-consent scene`,
-    desc: `A pre-negotiated scene where resistance is part of the script. One of the most intense fantasies, and it needs the most careful setup.`,
+    desc: `A scene where resistance is part of the script. One of the most intense fantasies there is.`,
     steps: [`Negotiate every detail out of role, days in advance.`, `Agree a safeword that clearly isn't part of the script, and a nonverbal signal.`, `Keep it short the first time.`, `Long aftercare, a next-day check-in, and a debrief.`],
     safety: [`"No" and "stop" may be part of the script, so the safeword must be something else.`, `Pause immediately if anything feels genuinely wrong.`, `Not for a new relationship, and not when either of you is struggling.`] },
   { id: 'vampire', cat: 'roleplay', level: 2, min: 30, dyns: ['scene', 'primal'], title: `Vampire and victim`,
@@ -883,4 +883,16 @@ IDEAS.push(
   { id: 'rules-week', cat: 'everyday', level: 2, min: 10080, dyns: ['protocol'], title: `A week of three rules`,
     desc: `Three small rules for a week, with a check-in at the end.`,
     steps: [`Pick three specific, doable rules.`, `Acknowledge each time they follow one.`, `Review together at the end of the week.`] }
+);
+
+/* ----- Light and intense pairs ----- */
+IDEAS.push(
+  { id: 'light-humiliation', cat: 'verbal', level: 2, min: 15, dyns: ['scene', 'protocol'], title: `Light humiliation`,
+    desc: `Playful teasing that makes them blush: embarrassing names, pointing out how eager they are, making them say it out loud.`,
+    steps: [`Agree the exact words and topics that are in, and the ones that are never in.`, `Tease with a smile in your voice.`, `Watch for the blush, and for any sign it's landing wrong.`, `Praise them warmly afterward.`],
+    safety: [`Keep real insecurities out unless they've asked for them.`] },
+  { id: 'sharp-sharper', cat: 'sensation', level: 3, min: 20, dyns: ['sensation'], title: `Sharp, then sharper`,
+    desc: `Nails, then clothespins, then the pinwheel pressed harder: a ladder of sharp sensations that keeps climbing.`,
+    steps: [`Agree the ladder and the areas.`, `Climb one rung at a time, checking in at each.`, `Finish by soothing every spot with warm hands.`],
+    safety: [`Clothespins come off after a few minutes. Removing them hurts more than putting them on.`] }
 );

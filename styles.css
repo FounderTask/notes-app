@@ -285,3 +285,7 @@
   .sig-q { flex: 0 0 34px; height: 34px; border-radius: 50%; background: rgba(255,255,255,.22); display: grid; place-items: center; font-weight: 900; font-size: 18px; }
   .sig-nv { display: flex; gap: 10px; align-items: center; padding: 12px 18px 16px; font-size: 14px; color: var(--muted); border-top: 1px solid var(--line); }
   .sig-nv b { color: var(--text); }
+
+  .idea-ex { background: var(--panel3); border-left: 4px solid var(--accent); border-radius: 12px; padding: 12px 14px; margin: 4px 0 14px; }
+  .idea-ex span { display: block; font-size: 12px; font-weight: 800; letter-spacing: 1.2px; text-transform: uppercase; color: var(--accent); }
+  .idea-ex p { margin: 6px 0 0; font-size: 15px; font-style: italic; line-height: 1.45; }

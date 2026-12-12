@@ -84,7 +84,7 @@ function plan(r = myRole()) {
   return plan.c[k] ??= { p: placeTasks('p', P_SLOTS, r), q: placeTasks('q', Q_SLOTS, r) };
 }
 const gTask = t => ({ ...t, title: g(t.title), why: g(t.why), steps: t.steps.map(g), prompt: t.prompt && g(t.prompt), solo: t.solo && g(t.solo) });
-const gIdea = i => ({ ...i, title: g(i.title), desc: g(i.desc), steps: i.steps.map(g), safety: (i.safety || []).map(g) });
+const gIdea = i => ({ ...i, title: g(i.title), desc: g(i.desc), ex: i.ex && g(i.ex), steps: i.steps.map(g), safety: (i.safety || []).map(g) });
 function dayTasks(day, r = myRole()) {
   const base = RC(r).days[day - 1], pl = plan(r), on = D.profile?.partner === 'onboard' ? RC(r).onboard[day] : null;
   const p = pl.p[day] ? { ...pl.p[day] } : { ...base.p };
@@ -594,6 +594,7 @@ function ideaDetail(it) {
   </div>
   <div class="card">
     <p style="margin-top:0">${esc(it.desc)}</p>
+    ${it.ex ? `<div class="idea-ex"><span>For example</span><p>${esc(it.ex)}</p></div>` : ''}
     <b>How to do it</b>
     <ol class="steps">${it.steps.map(s => `<li>${esc(s)}</li>`).join('')}</ol>
     ${it.safety?.length ? `<div class="callout warn"><strong>Safety</strong><ul>${it.safety.map(s => `<li>${esc(s)}</li>`).join('')}</ul></div>` : ''}

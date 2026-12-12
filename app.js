@@ -155,22 +155,23 @@ async function restoreNewPhone(btn) {
     const r = await openBackup(f, $('#obRsPw').value);
     CRYPTO_KEY = await importRaw(r.raw);
     D = Object.assign(EMPTY(), r.data, { onboarded: true }); migrate();
-    localStorage.setItem(ACCT, JSON.stringify({ v: 1, salt: r.salt, iter: r.iter, created: today() }));
+    localStorage.setItem(ACCT, JSON.stringify({ v: 1, salt: r.salt, iter: r.iter, created: today(), ...(f.discreet ? { discreet: true } : {}) }));
     localStorage.setItem(DATA, await sealData(CRYPTO_KEY, D));
-    if ($('#obRsRem')?.checked) localStorage.setItem(REMEMBER, b64(r.raw));
+    if ($('#obRsRem')?.checked && !f.discreet) localStorage.setItem(REMEMBER, b64(r.raw));
+    applyDiscreet();
     localStorage.removeItem(LEGACY);
     OB = { mode: 'create', step: 4 };
     if (isStandalone()) { D.installAck = true; save(); finishSetup(); } else { toast('Backup restored ✓'); render(); window.scrollTo(0, 0); }
-  } catch { OB.restore.err = 'That password didn\'t open this backup.'; onboarding(); }
+  } catch { OB.restore.err = OB.restore.transfer ? 'That password didn\'t open it. Use the password you made in Safari.' : 'That password didn\'t open this backup.'; onboarding(); }
 }
 function onboarding() {
   $('#topbar').style.display = 'none'; $('#tabbar').style.display = 'none';
   let html;
   if (OB.restore) html = `
     <img src="icon.svg" class="logo" alt="">
-    <div class="big-title" style="font-size:30px">Restore your backup</div>
-    <p class="subtle">Backup from ${OB.restore.file.made ? prettyDate(OB.restore.file.made) : 'earlier'}. Enter the password it was made with. That becomes your password on this phone.</p>
-    <input type="password" id="obRsPw" placeholder="Backup password" autocomplete="off">
+    <div class="big-title" style="font-size:30px">${OB.restore.transfer ? 'Open your account' : 'Restore your backup'}</div>
+    <p class="subtle">${OB.restore.transfer ? 'Found your account from Safari. Enter your password to open it here.' : `Backup from ${OB.restore.file.made ? prettyDate(OB.restore.file.made) : 'earlier'}. Enter the password it was made with. That becomes your password on this phone.`}</p>
+    <input type="password" id="obRsPw" placeholder="${OB.restore.transfer ? 'Your password' : 'Backup password'}" autocomplete="current-password">
     <label class="check" style="border:0;margin-top:8px"><input type="checkbox" id="obRsRem" checked><span>Stay signed in on this phone</span></label>
     ${OB.restore.err ? `<div class="callout danger" style="margin-bottom:0">${esc(OB.restore.err)}</div>` : ''}
     <button class="btn" data-ob="restoreGo">Restore</button>
@@ -198,7 +199,7 @@ function onboarding() {
     <div class="big-title" style="font-size:28px">One last, important step</div>
     <p class="subtle">Put ${appName()} on your Home Screen so your phone doesn't delete your data.</p>
     ${installGuide()}
-    <button class="btn green" data-ob="installed">I've added it to my Home Screen</button>
+    <button class="btn green" data-ob="installed">${needsTransfer() ? 'Done, I copied it and added the icon' : 'I\'ve added it to my Home Screen'}</button>
     <button class="btn ghost" data-ob="laterInstall">Remind me later</button>
     <p style="font-size:13px;color:var(--muted);text-align:center;margin:10px 0 30px">Until you do, you'll see a reminder on the Today screen.</p>`;
   else if (OB.step === 1) {
@@ -207,6 +208,12 @@ function onboarding() {
     ${create ? `<img src="icon.svg" class="logo" alt="">` : `<button class="back-link" data-ob="back">‹ Back</button>`}
     <div class="big-title" style="font-size:30px">${create ? 'Create your account' : 'Edit your profile'}</div>
     ${create ? `<p class="subtle">Lead Well helps you build confidence as a dominant, one small step a day, with your partner's safety at the center. Everything stays on this phone, locked with your password.</p>` : ''}
+    ${create && platform() === 'ios' && isStandalone() ? `<div class="card hero-q" style="margin-top:6px"><b>Already made an account in Safari?</b>
+      <p style="font-size:14px;margin:6px 0 0">On iPhone the Home Screen icon can't see it. In Safari, open ${appName()} → <b>Me → Add to Home Screen</b> → <b>Copy my account</b>, then come back here.</p>
+      <button class="btn green" data-ob="paste">Paste my account from Safari</button>
+      ${OB.pasteBox ? `<p style="font-size:13.5px;margin:10px 0 6px">Long-press the box and tap <b>Paste</b>:</p><textarea id="obPaste" rows="3" placeholder="Paste here"></textarea><button class="btn" data-ob="pasteGo">Continue</button>` : ''}
+    </div>` : ''}
+    ${create && platform() === 'ios' && !isStandalone() ? `<div class="callout"><strong>Tip: add it to your Home Screen first</strong>On iPhone, the Home Screen icon keeps its own storage, separate from Safari. Add ${appName()} to your Home Screen now (Share → Add to Home Screen) and create your account from the icon, so everything lives in one place.</div>` : ''}
     ${create && OB.legacy ? `<div class="callout good"><strong>We found your progress from before</strong>It'll be kept and locked with your new password.</div>` : ''}
     <label class="f">Your name <span style="opacity:.7">(or a nickname)</span></label>
     <input type="text" data-ob-in="name" maxlength="30" placeholder="What should we call you?" value="${esc(OB.name)}" autocomplete="nickname">
@@ -300,6 +307,15 @@ $('#app').addEventListener('click', e => {
   }
   if (ds.ob === 'create') { createAccount(); return; }
   if (ds.ob === 'restore') { $('#importFile').click(); return; }
+  if (ds.ob === 'paste' || ds.ob === 'pasteGo') {
+    (async () => {
+      let text = ds.ob === 'pasteGo' ? $('#obPaste')?.value : null;
+      if (text == null) { try { text = await navigator.clipboard.readText(); } catch { OB.pasteBox = true; onboarding(); return; } }
+      const f = readTransfer(text);
+      if (!f) { OB.pasteBox = true; onboarding(); toast(text ? 'That isn\'t an account code. Copy it again in Safari.' : 'Nothing copied yet'); return; }
+      OB.restore = { file: f, err: '', transfer: true }; OB.pasteBox = false; render(); window.scrollTo(0, 0);
+    })(); return;
+  }
   if (ds.ob === 'restoreCancel') { OB.restore = null; render(); return; }
   if (ds.ob === 'restoreGo') { restoreNewPhone(el); return; }
   if (ds.ob === 'invite') {
@@ -310,7 +326,7 @@ $('#app').addEventListener('click', e => {
     }); return;
   }
   if (ds.ob === 'toInstall') { if (isStandalone()) { D.installAck = true; save(); finishSetup(); } else { OB.step = 4; render(); window.scrollTo(0, 0); } return; }
-  if (ds.ob === 'installed') { D.installAck = true; save(); finishSetup(); return; }
+  if (ds.ob === 'installed') { if (needsTransfer() && !D.transferAt) { toast('Tap "Copy my account" first'); return; } D.installAck = true; save(); finishSetup(); return; }
   if (ds.ob === 'laterInstall') { finishSetup(); return; }   // the Today banner keeps reminding until it's done
   if (ds.ob === 'next') { OB.err = validateProfile(); if (OB.err) { onboarding(); return; } OB.step = 2; GENDER = { d: formOf(OB.gender), s: formOf(OB.pgender) }; render(); window.scrollTo(0, 0); return; }
   if (ds.ob === 'back') { if (OB.step === 2) OB.step = 1; else { OB = null; go('me'); return; } render(); return; }
@@ -627,7 +643,7 @@ V.tools = () => {
 let CHPW = false;
 const genderLabel = gd => !gd?.id ? 'not set' : gd.id === 'self' ? (gd.text || 'Self-described') : GENDERS.find(x => x[0] === gd.id)[1];
 V.me = () => {
-  if (S.sub === 'install') return `<div class="big-title" style="font-size:28px;margin-top:4px">Add to your Home Screen</div>${installGuide()}${isStandalone() ? '' : `<button class="btn green" data-x="installAck">I've added it to my Home Screen</button>`}`;
+  if (S.sub === 'install') return `<div class="big-title" style="font-size:28px;margin-top:4px">Add to your Home Screen</div>${installGuide()}${isStandalone() || needsTransfer() ? '' : `<button class="btn green" data-x="installAck">I've added it to my Home Screen</button>`}`;
   const days = Array.from({ length: 14 }, (_, i) => addDays(today(), i - 13));
   const vals = days.map(d => D.mood[d] || 0);
   const logged = Object.values(D.mood);

@@ -21,6 +21,7 @@ function installGuide() {
   <div class="callout danger"><strong>Your data can be deleted if you skip this</strong>Everything you put into ${app} lives only on this phone, with no copy anywhere else.
     ${p === 'ios' ? `On iPhone, Safari <b>deletes a website's data</b> if it isn't on your Home Screen and you don't open it for about 7 days.` : `Your browser can <b>delete it</b> if you clear browsing data or the phone runs low on space.`}
     Adding ${app} to your Home Screen, and keeping a backup, protects it.</div>
+  ${needsTransfer() ? transferCard() : ''}
   ${isStandalone() ? `<div class="callout good"><strong>✓ You're on the Home Screen</strong>You're protected. Keep a backup too (Me → Back up).</div>` : `
   <div class="card"><b>${p === 'ios' ? 'On iPhone (Safari)' : p === 'android' ? 'On Android (Chrome)' : 'How to add it'}</b>
     <ol class="steps">${steps.map(s => `<li>${s}</li>`).join('')}</ol>
@@ -31,7 +32,10 @@ function installGuide() {
 function todayBanners() {
   const out = [];
   if (isStandalone()) D.installAck = true;
-  if (!D.installAck && (!D.installSnooze || daysSince(D.installSnooze) >= 2))
+  if (needsTransfer() && !D.transferAt)
+    out.push(`<div class="card banner danger"><div class="bi">📲</div><div class="bt"><b>Move ${appName()} to your Home Screen</b><small>On iPhone, the Home Screen icon can't see what's saved in Safari. Copy your account across so nothing is lost.</small></div>
+      <div class="bb"><button class="btn sm" data-x="showInstall">How</button></div></div>`);
+  else if (!D.installAck && (!D.installSnooze || daysSince(D.installSnooze) >= 2))
     out.push(`<div class="card banner danger"><div class="bi">📲</div><div class="bt"><b>Add ${appName()} to your Home Screen</b><small>If you don't, your phone may delete your data.</small></div>
       <div class="bb"><button class="btn sm" data-x="showInstall">How</button><button class="mini-x" data-x="snoozeInstall" aria-label="Later">✕</button></div></div>`);
   const age = daysSince(getAcct()?.created || today());
@@ -50,10 +54,13 @@ function download(text, name) {
   a.href = URL.createObjectURL(new Blob([text], { type: 'application/json' })); a.download = name; a.click();
   setTimeout(() => URL.revokeObjectURL(a.href), 5000);
 }
-async function exportBackup() {
+async function backupFile() {
   const acct = getAcct(), sealed = JSON.parse(await sealData(CRYPTO_KEY, D));
-  const file = { app: 'leadwell-backup', v: 2, made: today(), salt: acct.salt, iter: acct.iter || ITER, ...sealed };
-  download(JSON.stringify(file), `${acct.discreet ? 'notes' : 'lead-well'}-backup-${today()}.json`);
+  return { app: 'leadwell-backup', v: 2, made: today(), salt: acct.salt, iter: acct.iter || ITER, discreet: !!acct.discreet, ...sealed };
+}
+async function exportBackup() {
+  const file = await backupFile();
+  download(JSON.stringify(file), `${file.discreet ? 'notes' : 'lead-well'}-backup-${today()}.json`);
   D.lastBackup = today(); D.backupSnooze = null; save();
   toast('Backup saved, locked with your password');
 }
@@ -85,6 +92,44 @@ async function restoreInApp(btn) {
     D = Object.assign(EMPTY(), data, { onboarded: true, partnerKey: data.partnerKey || D.partnerKey });
     migrate(); save(); RESTORE = null; toast('Backup restored ✓'); go('today');
   } catch { RESTORE.err = 'That password didn\'t open this backup.'; render(); }
+}
+
+/* ---------- iPhone: carry the account from Safari into the Home Screen app ----------
+   iOS gives Home Screen web apps their own storage, separate from Safari's, so an account made in Safari
+   is invisible to the icon. The user copies a password-locked code in Safari and pastes it in the icon. */
+let TRANSFER = null;   // { copied } or { manual: code } after "Copy my account"
+const needsTransfer = () => platform() === 'ios' && !isStandalone() && !!D && !!CRYPTO_KEY;
+const TRANSFER_PREFIX = 'LEADWELL1:';
+async function copyTransfer() {
+  const code = backupFile().then(f => TRANSFER_PREFIX + btoa(JSON.stringify(f)));
+  try {
+    if (window.ClipboardItem && navigator.clipboard?.write)   // keeps the tap's permission while the code is prepared
+      await navigator.clipboard.write([new ClipboardItem({ 'text/plain': code.then(c => new Blob([c], { type: 'text/plain' })) })]);
+    else await navigator.clipboard.writeText(await code);
+    TRANSFER = { copied: true }; toast('Account copied ✓');
+  } catch { TRANSFER = { manual: await code }; }
+  D.transferAt = today(); save(); render();
+}
+function readTransfer(text) {
+  const t = String(text || '').replace(/\s+/g, '');
+  const body = t.includes(TRANSFER_PREFIX) ? t.slice(t.indexOf(TRANSFER_PREFIX) + TRANSFER_PREFIX.length) : t;
+  try { const f = JSON.parse(body.startsWith('{') ? body : atob(body)); if (f?.app === 'leadwell-backup') return f; } catch {}
+  return null;
+}
+function transferCard() {
+  const app = appName();
+  return `<div class="card hero-q">
+    <b>Bring your account with you</b>
+    <p style="font-size:14.5px;margin:6px 0 0">On iPhone, the Home Screen icon keeps its own storage, separate from Safari. It won't see the account you made here until you move it across:</p>
+    <ol class="steps">
+      <li>Tap <b>Copy my account</b> below. It stays locked with your password.</li>
+      <li>Add ${app} to your Home Screen (steps below), then open it from the new icon.</li>
+      <li>Tap <b>Paste my account from Safari</b> and enter your password.</li>
+    </ol>
+    <button class="btn green" data-x="copyTransfer">${TRANSFER ? 'Copy it again' : 'Copy my account'}</button>
+    ${TRANSFER?.copied ? `<div class="callout good" style="margin:10px 0 0"><strong>Copied ✓</strong>Now open ${app} from your Home Screen and paste it. Copy again right before you paste if you change anything here.</div>` : ''}
+    ${TRANSFER?.manual ? `<p style="font-size:13.5px;margin:10px 0 6px">Your phone didn't let us copy automatically. Tap the box, choose <b>Select All</b>, then <b>Copy</b>:</p><textarea readonly rows="3" onclick="this.select()">${esc(TRANSFER.manual)}</textarea>` : ''}
+  </div>`;
 }
 
 /* ---------- 3. Scene check-in timer ---------- */
@@ -219,7 +264,8 @@ function initExtras() {
     switch (el.dataset.x) {
       case 'showInstall': go('me', 'install', { tab: S.tab, sub: S.sub }); break;
       case 'installNow': if (DEFERRED_INSTALL) { DEFERRED_INSTALL.prompt(); const r = await DEFERRED_INSTALL.userChoice; DEFERRED_INSTALL = null; if (r.outcome === 'accepted') { D.installAck = true; save(); toast('Installed ✓'); } render(); } break;
-      case 'installAck': D.installAck = true; save(); toast('Great, your data is safer now'); go('today'); break;
+      case 'copyTransfer': copyTransfer(); break;
+      case 'installAck': if (needsTransfer() && !D.transferAt) { toast('Tap "Copy my account" first'); break; } D.installAck = true; save(); toast('Great, your data is safer now'); go('today'); break;
       case 'snoozeInstall': D.installSnooze = today(); save(); render(); break;
       case 'backupNow': exportBackup().then(render); break;
       case 'snoozeBackup': D.backupSnooze = today(); save(); render(); break;

@@ -58,7 +58,8 @@
   .row > * { flex: 1; }
 
   label.f { display: block; font-size: 14px; color: var(--muted); margin: 14px 0 6px; }
-  input[type=text], input[type=date], textarea, select {
+  input[type=text], input[type=password], input[type=date], input[type=number], input[type=search], input[type=email], textarea, select {
+    -webkit-appearance: none; appearance: none; box-sizing: border-box; min-height: 50px; line-height: 1.3;
     width: 100%; background: var(--panel3); color: var(--text); border: 1px solid var(--line); border-radius: 12px; padding: 12px; font: inherit; font-size: 16px; }
   textarea { min-height: 90px; resize: vertical; }
   input:focus, textarea:focus, select:focus { outline: 2px solid var(--accent2); border-color: transparent; }
@@ -124,7 +125,7 @@
   .neg-item:last-child { border-bottom: 0; }
   .neg-item .nm { display: flex; justify-content: space-between; gap: 8px; align-items: center; font-size: 15px; margin-bottom: 8px; }
   .neg-item .sels { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-  .neg-item select { padding: 9px 10px; font-size: 15px; }
+  .neg-item select { padding: 9px 10px; font-size: 16px; min-height: 0; }
   .neg-item .who { font-size: 11px; color: var(--muted); margin-bottom: 2px; }
 
   .chart { width: 100%; height: 150px; display: block; }
@@ -209,7 +210,7 @@
     font-weight: 700; font-size: 13px; cursor: pointer; padding: 0; line-height: 1; }
   .ex { font-size: 13.5px; color: var(--muted); background: var(--panel3); border-radius: 8px; padding: 8px 10px; margin: -2px 0 8px; }
   .note-add { background: none; border: 0; color: var(--muted); font-size: 13px; padding: 8px 0 0; cursor: pointer; }
-  .nnote { margin-top: 8px; min-height: 0; font-size: 14px; padding: 8px 10px; }
+  .nnote { margin-top: 8px; min-height: 0; font-size: 16px; padding: 8px 10px; }
   .cmp-note { font-size: 13.5px; margin-top: 6px; color: #dcd6e4; }
 
   .hidden { display: none !important; }
@@ -247,3 +248,10 @@
   .switch { appearance: none; -webkit-appearance: none; width: 50px; height: 30px; border-radius: 999px; background: var(--panel3); border: 1px solid var(--line); position: relative; cursor: pointer; transition: background .2s; flex-shrink: 0; }
   .switch::after { content: ''; position: absolute; top: 3px; left: 3px; width: 22px; height: 22px; border-radius: 50%; background: #fff; transition: left .2s; }
   .switch:checked { background: var(--green); border-color: var(--green); } .switch:checked::after { left: 23px; }
+
+  /* iPhone zooms the page into any text box under 16px, so keep every field at 16px or more */
+  input, textarea, select { font-size: max(16px, 1em); }
+  input[type=password] { letter-spacing: .08em; }
+  input[type=password]::placeholder { letter-spacing: normal; }
+  select { background-image: linear-gradient(45deg, transparent 50%, var(--muted) 50%), linear-gradient(135deg, var(--muted) 50%, transparent 50%);
+    background-position: calc(100% - 18px) 50%, calc(100% - 13px) 50%; background-size: 5px 5px; background-repeat: no-repeat; padding-right: 34px; }

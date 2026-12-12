@@ -1,23 +1,16 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#15131a">
-<meta name="robots" content="noindex, nofollow">
-<title>Your list</title>
-<link rel="icon" href="icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="styles.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Opening…</title>
+<script>
+  /* Older invite links pointed here. Invited partners now get their own account in the main app. */
+  location.replace('index.html#join&' + location.hash.slice(1));
+</script>
 </head>
-<body>
-<div id="shell">
-  <main id="p" style="padding-top:calc(env(safe-area-inset-top, 0px) + 24px)"></main>
-</div>
-<div class="toast" id="toast" style="bottom:calc(24px + env(safe-area-inset-bottom, 0px))"></div>
-
-<script src="content.js"></script>
-<script src="dynamics.js"></script>
-<script src="negotiation.js"></script>
-<script src="partner.js"></script>
+<body style="background:#16141c;color:#eee;font-family:system-ui;padding:40px;text-align:center">
+  <p>Opening your invite… <a style="color:#c9a7ff" href="index.html">Tap here</a> if nothing happens.</p>
 </body>
 </html>

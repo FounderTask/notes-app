@@ -32,7 +32,7 @@ const TOOL_VIEWS = {
     if (NEGTAB === 'mine') return `${seg}
       <p class="subtle" style="margin-top:14px">Your side, as the ${ME === 'd' ? g('{dom}') : 'submissive'}. Every limit is here, not just your dynamics', so you can talk about all of it. ${ME === 'd' ? 'Your limits matter as much as theirs.' : 'Any "No" is final and never needs explaining.'} ${answered(ME)} of ${total} answered. Tap a heading to fold it away.</p>
       <div class="callout">${ANSWER_HELP[ME]}</div>
-      ${list(ME)}${fields(ME)}`;
+      ${list(ME)}${fields(ME)}${sendMineCard()}`;
 
     if (NEGTAB === 'partner') {
       const got = D.partnerList?.receivedAt;
@@ -43,16 +43,18 @@ const TOOL_VIEWS = {
         <p style="color:var(--muted);font-size:15px;margin:0">${Object.keys(PENDING.a || {}).length} answers${PENDING.at ? `, completed ${prettyDate(PENDING.at)}` : ''}. Adding them replaces any answers already in their column.</p>
         <button class="btn green" data-action="importPartner">Add to our list</button>
         <button class="btn ghost" data-action="dismissImport">Not now</button></div>` : ''}
+      ${D.link ? `<div class="card" style="margin-top:14px"><div class="eyebrow">Linked ♡</div>
+        <p style="margin:8px 0 0;font-size:15px">You joined from ${esc(theirName())}'s invite. When they send their answers from their app, open the link on this phone and they appear here.</p></div>` : `
       <div class="card" style="margin-top:14px">
-        <div class="eyebrow">Send them their own list</div>
-        <p style="margin:8px 0 0;font-size:15px">Your partner answers privately, on their own phone, in their own time. Every item is phrased for their side. When they're done, they send you a link back. Open it on this phone and their answers appear here.</p>
+        <div class="eyebrow">Invite your partner</div>
+        <p style="margin:8px 0 0;font-size:15px">The link sets up your partner's own Lead Well on their phone: they choose a password, and their list opens ready to fill in, worded for their side, with your dynamics already chosen. When they send it, open their link on this phone and their answers appear here.</p>
         <ul style="font-size:14px;color:var(--muted);margin:10px 0 0">
-          <li>The link opens only their list. It can't see your answers or the rest of your app, and it doesn't need your password.</li>
-          <li>Both links are encrypted. Send them in a private chat.</li>
+          <li>Their account is completely separate. They never see your answers or your password, and you only see what they send.</li>
+          <li>Once linked, you can send each other your lists${isSub() ? ', and you can send ideal scenes' : ''}. Every link is encrypted. Send them in a private chat.</li>
         </ul>
         <button class="btn" data-action="sendPartner">${got ? 'Send a fresh link' : 'Send link to my partner'}</button>
         ${LAST_LINK ? `<label class="f">Or copy this link</label><input type="text" readonly value="${esc(LAST_LINK)}" onclick="this.select()">` : ''}
-      </div>
+      </div>`}
       <div class="card">
         ${got ? `<b>✓ Answers received ${prettyDate(got)}</b><p style="margin:4px 0 0;font-size:14px;color:var(--muted)">${answered(TH)} of ${total} answered. See them side by side in Compare.</p>`
               : `<b>Waiting for their answers</b><p style="margin:4px 0 0;font-size:14px;color:var(--muted)">${answered(TH) ? `${answered(TH)} of ${total} filled in so far.` : 'Nothing yet.'}</p>`}

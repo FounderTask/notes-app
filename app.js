@@ -102,7 +102,7 @@ function mods() {   // modules for chosen dynamics slot in right after "Starting
 }
 const negList = () => negCats(selDyns().map(d => d.id));
 let NEGTAB = 'mine', NEG_TOGETHER = false, LAST_LINK = '', PENDING = null;   // Negotiate screen state
-const inviteLink = () => { const u = new URL('partner.html', location.href); u.hash = `k=${D.partnerKey}&as=${otherRole(myRole())}&d=${selDyns().map(d => d.id).filter(x => x !== 'explore').join(',')}&gd=${GENDER.d}&gs=${GENDER.s}${!getAcct()?.discreet && D.profile?.name ? `&n=${encodeURIComponent(D.profile.name)}` : ''}`; return u.href; };
+const inviteLink = () => { const u = new URL('index.html', location.href); u.search = ''; u.hash = `join&k=${D.partnerKey}&as=${otherRole(myRole())}&d=${selDyns().map(d => d.id).filter(x => x !== 'explore').join(',')}&gd=${GENDER.d}&gs=${GENDER.s}${!getAcct()?.discreet && D.profile?.name ? `&n=${encodeURIComponent(D.profile.name)}` : ''}`; return u.href; };
 const ongoingP = () => [...RC().ongP, ...selDyns().flatMap(d => d.ongoing.filter(t => t.type !== 'partner'))];
 const ongoingQ = () => [...RC().ongQ, ...selDyns().flatMap(d => d.ongoing.filter(t => t.type === 'partner'))];
 const dateHash = () => [...today()].reduce((a, c) => a + c.charCodeAt(0), 0);
@@ -143,6 +143,7 @@ function startCreate() {
   const p = legacy?.profile || {};
   OB = { mode: 'create', step: 1, legacy, name: p.name || '', gender: p.gender || blankG(), pgender: p.partnerGender || blankG(),
     role: p.role || '', dyns: p.dyns || (p.dyn ? [p.dyn] : []), pw1: '', pw2: '', remember: true, adult: false, err: '' };
+  joinOB(OB);
   render();
 }
 function startProfileEdit() {
@@ -195,7 +196,7 @@ function onboarding() {
     <div class="big-title" style="font-size:28px">Invite your partner</div>
     <p class="subtle">Send your partner their own private list of yes, maybe, and no. It opens already set up: your dynamics (${names}) are filled in, and everything is worded for their side. They just answer.</p>
     <div class="card"><ul style="margin:0;padding-left:18px;font-size:14.5px">
-      <li>They don't need an account or your password.</li>
+      <li>They create their own private account on their phone. They never see your answers or your password.</li>
       <li>Their answers come back to you as a private link, and appear side by side with yours.</li>
       <li>Send it in a private chat, and only if you've already talked about exploring this together.</li></ul></div>
     ${OB.invite && OB.invite.r !== 'cancelled' ? `<div class="callout good"><strong>${OB.invite.r === 'copied' ? 'Link copied' : OB.invite.r === 'shared' ? 'Invite sent ♡' : 'Copy the link below'}</strong>${OB.invite.r === 'copied' ? 'Paste it into a private chat with your partner.' : 'You can send a fresh one any time from Tools → Negotiate.'}</div>
@@ -226,7 +227,8 @@ function onboarding() {
     </div>` : ''}
     ${create && platform() === 'ios' && !isStandalone() ? `<div class="callout"><strong>Tip: add it to your Home Screen first</strong>On iPhone, the Home Screen icon keeps its own storage, separate from Safari. Add ${appName()} to your Home Screen now (Share → Add to Home Screen) and create your account from the icon, so everything lives in one place.</div>` : ''}
     ${create && OB.legacy ? `<div class="callout good"><strong>We found your progress from before</strong>It'll be kept and locked with your new password.</div>` : ''}
-    ${create ? `<div class="section-label" style="margin-left:0">I'm learning to…</div>
+    ${OB.join ? joinSummary() : ''}
+    ${create && !OB.join ? `<div class="section-label" style="margin-left:0">I'm learning to…</div>
     ${[['d', '🧭', 'Lead', 'I want to be the dominant, and take the lead safely.'], ['s', '🕊️', 'Follow', 'I want to be the submissive, and let go with confidence.']].map(([r, e, n, d]) => `
       <button class="opt ${OB.role === r ? 'on' : ''}" data-ob-role="${r}" aria-pressed="${OB.role === r}">
         <span class="opt-emoji">${e}</span><span class="opt-tx"><b>${n}</b><small>${d}</small></span><span class="opt-check">${OB.role === r ? '✓' : ''}</span>
@@ -237,12 +239,12 @@ function onboarding() {
     ${genderPicker('me', OB.gender, 'Your gender identity', '')}
     ${genderPicker('partner', OB.pgender, 'Your partner\'s gender identity', '(optional)')}
     <p style="margin:8px 0 0;font-size:13px;color:var(--muted)">Used to word titles and lists (for example Sir, Ma'am, or Mx), never shared.</p>
-    <div class="section-label" style="margin-left:0">Which dynamics are you building?</div>
+    ${OB.join ? '' : `<div class="section-label" style="margin-left:0">Which dynamics are you building?</div>
     <p class="subtle" style="margin-top:0;font-size:14px">Choose all that apply. Your daily tasks and lessons are tailored to them. You can change this any time.</p>
     ${DYNAMICS.map(d => { const on = OB.dyns.includes(d.id); return `
       <button class="opt ${on ? 'on' : ''}" data-ob-dyn="${d.id}" aria-pressed="${on}">
         <span class="opt-emoji">${d.emoji}</span><span class="opt-tx"><b>${d.name}</b><small>${dynShort(d)}</small></span><span class="opt-check">${on ? '✓' : ''}</span>
-      </button>`; }).join('')}
+      </button>`; }).join('')}`}
     ${create ? `
     <div class="section-label" style="margin-left:0">Choose a password</div>
     <input type="password" data-ob-in="pw1" placeholder="Password (at least 6 characters)" value="${esc(OB.pw1)}" autocomplete="new-password">
@@ -304,7 +306,9 @@ async function createAccount() {
   localStorage.setItem(DATA, await sealData(CRYPTO_KEY, D));
   if (OB.remember) localStorage.setItem(REMEMBER, b64(raw));
   localStorage.removeItem(LEGACY); localStorage.removeItem('lw.key');
-  OB.pw1 = OB.pw2 = ''; OB.step = 2; render(); window.scrollTo(0, 0);
+  OB.pw1 = OB.pw2 = '';
+  if (OB.join) return finishJoin();
+  OB.step = 2; render(); window.scrollTo(0, 0);
 }
 $('#app').addEventListener('click', e => {
   if (!OB) return;
@@ -339,7 +343,7 @@ $('#app').addEventListener('click', e => {
   if (ds.ob === 'restoreGo') { restoreNewPhone(el); return; }
   if (ds.ob === 'invite') {
     const link = inviteLink();
-    shareOrCopy(link, 'Your list', getAcct()?.discreet ? 'Here\'s something for you to fill in:' : 'I\'d love to know your yes, maybe and no. Here\'s a private list just for you:').then(r => {
+    shareOrCopy(link, 'Your list', getAcct()?.discreet ? 'Here\'s something for you to fill in:' : 'I\'d love to explore this with you. This sets up your own private Lead Well, with your list ready to fill in:').then(r => {
       if (r !== 'cancelled') { D.partnerList = { ...(D.partnerList || {}), sentAt: today() }; D.profile.partner = 'onboard'; save(); }
       OB.invite = { r, link }; onboarding();
     }); return;
@@ -395,7 +399,7 @@ async function unlock(raw, remember) {
   const key = await importRaw(raw), data = await openData(key);   // throws on a wrong password
   CRYPTO_KEY = key; D = Object.assign(EMPTY(), data); migrate();
   if (remember) localStorage.setItem(REMEMBER, b64(raw)); else localStorage.removeItem(REMEMBER);
-  S = { tab: 'today', sub: null, from: null }; render(); processHeld();
+  S = { tab: 'today', sub: null, from: null }; render(); processHeld(); processJoin();
   if (D.sceneTimer) { ensureTicker(); requestWake(); }
 }
 async function boot() {
@@ -480,7 +484,7 @@ V.today = () => {
   <div class="big-title">${hi}${D.profile?.name ? ', ' + esc(D.profile.name) : ''}</div>
   <p class="subtle"><span class="dyn-chip" data-action="editProfile">${dynLabel()}</span><br>${prettyDate(today())}${nd ? ` · Week ${curWeek}: ${RC().weeks[curWeek - 1].title}` : ''}</p>
   ${nd ? `<div class="week-dots">${weekDays.map(b => `<i class="${isComplete(b.day) ? 'done' : b.day === nd ? 'now' : ''}"></i>`).join('')}</div>` : ''}
-  ${todayBanners()}
+  ${linkBanner()}${todayBanners()}
 
   <div class="card">
     <b>How confident do you feel ${isSub() ? 'in your submission' : 'as a leader'} today?</b>
@@ -570,6 +574,7 @@ let IF = { cat: 'all', mine: true, status: 'all' };   // list filters
 let ILOG = { me: 0, them: 0 };                          // in-progress log ratings
 const FEEL = [['😟', 'Not good'], ['😕', 'Meh'], ['😐', 'Okay'], ['🙂', 'Good'], ['🤩', 'Amazing']];
 const AGAIN = { yes: 'Yes, definitely', changes: 'Maybe, with changes', no: 'Not for us' };
+const ideaSet = () => isSub() ? SUB_IDEAS : IDEAS;
 const ideaRec = id => D.ideas[id] || { fav: false, tries: [] };
 const fmtMin = m => m >= 10080 ? 'a week' : m >= 2880 ? `${Math.round(m / 1440)} days` : m >= 480 ? 'all day' : m >= 60 ? `~${+(m / 60).toFixed(1)} hr` : `~${m} min`;
 const lvlDots = l => `<span class="lvl l${l}">${'●'.repeat(l)}${'○'.repeat(3 - l)}</span> ${LEVELS[l]}`;
@@ -595,7 +600,7 @@ function ideaDetail(it) {
     <div style="display:flex;flex-wrap:wrap;gap:8px">
       ${mod ? `<button class="btn ghost sm" data-open-module="${mod.id}">📖 ${esc(mod.title)}</button>` : ''}
       <button class="btn ghost sm" data-open-tool="negotiate">🤝 Negotiate</button>
-      <button class="btn ghost sm" data-open-tool="plan">🗒️ Plan it</button>
+      ${isSub() ? `<button class="btn ghost sm" data-pair="sceneFromIdea" data-id="${it.id}">💭 Add to my ideal scenes</button>` : `<button class="btn ghost sm" data-open-tool="plan">🗒️ Plan it</button>`}
     </div>
   </div>
   <div class="section-label">${r.tries.length ? 'Log another time' : 'Tried it? Log how it went'}</div>
@@ -620,18 +625,18 @@ function ideaDetail(it) {
     </div>`).join('')}` : ''}`;
 }
 V.ideas = () => {
-  if (S.sub) return ideaDetail(gIdea(IDEAS.find(i => i.id === S.sub)));
+  if (S.sub) return ideaDetail(gIdea(ideaSet().find(i => i.id === S.sub)));
   const mine = new Set(selDyns().map(d => d.id).filter(id => id !== 'explore'));
   const useMine = IF.mine && mine.size;
-  const list = IDEAS.filter(i => (IF.cat === 'all' || i.cat === IF.cat) && (!useMine || i.dyns.some(d => mine.has(d))))
+  const list = ideaSet().filter(i => (IF.cat === 'all' || i.cat === IF.cat) && (!useMine || i.dyns.some(d => mine.has(d))))
     .filter(i => { const r = ideaRec(i.id); return IF.status === 'all' || (IF.status === 'todo' && !r.tries.length) || (IF.status === 'tried' && r.tries.length) || (IF.status === 'fav' && r.fav); })
     .sort((a, b) => a.level - b.level || Object.keys(IDEA_CATS).indexOf(a.cat) - Object.keys(IDEA_CATS).indexOf(b.cat));
-  const triedN = IDEAS.filter(i => ideaRec(i.id).tries.length).length;
-  return `${isSub() ? `<div class="callout" style="margin-top:4px"><strong>Written from the leading side</strong>Each idea describes what your ${esc(g('{dom}'))} does. Use them to find what you'd love, then suggest it. Check them off and note how it felt for you.</div>` : ''}
+  const triedN = ideaSet().filter(i => ideaRec(i.id).tries.length).length;
+  return `
   <div class="big-title">Ideas</div>
   <p class="subtle">Hands-on things to try together, from gentle to intense. Only ever what you've both said yes to.</p>
-  <div class="progress"><div style="width:${triedN / IDEAS.length * 100}%"></div></div>
-  <p style="margin:0 0 12px;font-size:13px;color:var(--muted)">${triedN} of ${IDEAS.length} tried</p>
+  <div class="progress"><div style="width:${triedN / ideaSet().length * 100}%"></div></div>
+  <p style="margin:0 0 12px;font-size:13px;color:var(--muted)">${triedN} of ${ideaSet().length} tried</p>
   <div class="chips">
     <button class="chip ${IF.cat === 'all' ? 'on' : ''}" data-ifcat="all">All</button>
     ${Object.entries(IDEA_CATS).map(([k, c]) => `<button class="chip ${IF.cat === k ? 'on' : ''}" data-ifcat="${k}">${c.emoji} ${c.name}</button>`).join('')}
@@ -653,7 +658,7 @@ V.tools = () => {
   return `
   <div class="big-title">Tools</div>
   <p class="subtle">Use these together with your partner.</p>
-  <div class="list">${TOOLS.map(([id, e, t, d]) => `
+  <div class="list">${toolsFor().map(([id, e, t, d]) => `
     <div class="item" data-open-tool="${id}" data-replace="1"><div class="ic emoji">${e}</div>
     <div class="tx"><b>${t}</b><small>${d}</small></div><div class="chev">›</div></div>`).join('')}</div>
   <div class="callout warn"><strong>Signals at a glance</strong>Green: keep going · Yellow: ease off and check in · Red: stop everything. No clear answer counts as red.</div>`;
@@ -831,7 +836,7 @@ $('#app').addEventListener('click', e => {
     case 'clearNeg': if (confirm('Clear both lists, including your partner\'s answers? This can\'t be undone.')) { D.neg = {}; D.negNote = {}; D.negText = {}; D.partnerList = null; save(); render(); } break;
     case 'sendPartner': {
       LAST_LINK = inviteLink();
-      shareOrCopy(LAST_LINK, 'Your list', 'I\'d love to know your yes, maybe and no. Here\'s a private list just for you:').then(r => {
+      shareOrCopy(LAST_LINK, 'Your list', 'I\'d love to explore this with you. This sets up your own private Lead Well, with your list ready to fill in:').then(r => {
         D.partnerList = { ...(D.partnerList || {}), sentAt: today() }; save();
         toast(r === 'copied' ? 'Link copied. Paste it in a private chat.' : r === 'shared' ? 'Link shared' : r === 'cancelled' ? 'Not sent' : 'Copy the link below');
         render();
@@ -847,6 +852,7 @@ $('#app').addEventListener('click', e => {
       for (const [k, v] of Object.entries(PENDING.a || {})) if (['yes', 'curious', 'maybe', 'no'].includes(v)) (D.neg[k] ??= {})[TH] = v;
       for (const f of NEG_TEXT) D.negText[TH + '_' + f.id] = String(PENDING.t?.[f.id] || '').slice(0, 4000);
       D.partnerList = { ...(D.partnerList || {}), receivedAt: today(), answeredAt: PENDING.at || null };
+      if (PENDING.from) D.partnerName = String(PENDING.from).slice(0, 30);
       PENDING = null; NEGTAB = 'compare'; save(); toast('Their answers were added ✓'); render(); break;
     }
     case 'clearPlan': if (confirm('Clear this plan and start fresh?')) { D.plan = {}; save(); render(); } break;
@@ -918,6 +924,7 @@ $('#app').addEventListener('input', e => {
 /* A reply link from the partner page lands here as #r=<encrypted answers> */
 let HELD = null;   // a reply that arrived before the app was unlocked
 function checkIncoming() {
+  if (location.hash.startsWith('#join')) { readJoin(); if (D) processJoin(); return; }
   const m = location.hash.match(/^#r=([A-Za-z0-9_-]+)$/); if (!m) return;
   HELD = m[1]; history.replaceState(null, '', location.pathname + location.search);
   if (D) processHeld();
@@ -925,7 +932,11 @@ function checkIncoming() {
 async function processHeld() {
   if (!HELD || !D) return;
   const s = HELD; HELD = null;
-  try { PENDING = await openPayload(s, D.partnerKey); NEGTAB = 'partner'; go('tools', 'negotiate'); }
+  try {
+    const p = await openFromPartner(s);
+    if (p.type === 'scene') { receiveScene(p); toast(`New scene from ${theirName()} ♡`); go('tools', 'partnerScenes'); return; }
+    PENDING = p; NEGTAB = 'partner'; go('tools', 'negotiate');
+  }
   catch { toast('That link couldn\'t be opened. It may be for a different account. Ask your partner to send it again.'); }
 }
 checkIncoming();

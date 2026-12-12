@@ -210,13 +210,13 @@ const SUB_DAYS = [
 
   // ---------- Week 4 ----------
   { day: 22, week: 4,
-    p: { type: 'reflect', min: 10, title: `What I'd love in a first scene`, tool: 'negotiate',
+    p: { type: 'reflect', min: 10, title: `What I'd love in a first scene`, tool: 'scenes',
       why: `Your partner is planning a tiny scene. Telling them what you'd love means the plan is built around you, not guesses.`,
-      steps: [`Look at your "Both yes" items in Tools → Negotiate → Compare.`, `Write 3 you'd love in a 10–15 minute first scene.`, `Write one thing you don't want this first time, even if it's a yes for later.`],
+      steps: [`Look at your "Both yes" items in Tools → Negotiate → Compare.`, `Open Tools → My Ideal Scenes and write a 10–15 minute first scene using 3 of them.`, `Add one thing you don't want this first time, even if it's a yes for later, then send it to your partner.`],
       prompt: `Things I'd love, and one thing not yet:` },
-    q: { type: 'partner', min: 15, title: `Review the plan together`, tool: 'plan',
+    q: { type: 'partner', min: 15, title: `Review the plan together`, tool: 'scenes',
       why: `Going over the plan together means no surprises, and your input shapes it.`,
-      steps: [`Let your partner walk you through their plan.`, `Ask questions. Change, add, or remove anything.`, `Run the safety checklist together and say your signals out loud.`],
+      steps: [`If you wrote an ideal scene, send it from Tools → My Ideal Scenes first.`, `Let your partner walk you through their plan.`, `Ask questions. Change, add, or remove anything.`, `Run the safety checklist together and say your signals out loud.`],
       prompt: `What changed?` } },
   { day: 23, week: 4,
     p: { type: 'solo', min: 10, title: `Rehearse your yellow`, module: 'sub-voice',
@@ -231,7 +231,7 @@ const SUB_DAYS = [
     p: { type: 'solo', min: 10, title: `Prepare yourself`,
       why: `Being fed, hydrated, and settled lets you be present, and makes your "yes" a real one.`,
       steps: [`Eat something, drink water, and use the bathroom beforehand.`, `Wear something comfortable. Take off anything that could catch or pinch.`, `Check in with yourself honestly: do I still want this today? Do "Breathe and ground" before you start.`] },
-    q: { type: 'partner', min: 20, title: `Your planned scene`, tool: 'plan',
+    q: { type: 'partner', min: 20, title: `Your planned scene`,
       why: `You've prepared for this together. Your job inside the scene is to be honest.`,
       steps: [`You can still say no today. Saying yes again on the day is part of consent.`, `Say your signals out loud before you start.`, `Answer every check-in honestly. Use yellow or red the moment you need to. Then go into aftercare.`],
       prompt: `A first reaction (save the full reflection for the debrief):` } },
@@ -267,7 +267,7 @@ const SUB_DAYS = [
       why: `Your partner is planning a second scene. Your feedback is what makes it better than the first.`,
       steps: [`Reread your debrief.`, `Write one thing to keep and one thing to change.`, `Tell your partner before they finish planning.`],
       prompt: `Keep and change:` },
-    q: { type: 'partner', min: 20, title: `Scene two`, tool: 'plan',
+    q: { type: 'partner', min: 20, title: `Scene two`,
       why: `Repetition is how trust and letting go become natural.`,
       steps: [`Check you both still want to.`, `Do your second scene as planned, answering every check-in honestly.`, `Aftercare, then a short debrief tomorrow.`],
       prompt: `How was it different from the first?` } },
@@ -328,7 +328,7 @@ const SUB_DYN_TASKS = {
       { type: 'solo', min: 10, title: `What helps you drop in`, module: 'dyn-scene', why: `Rituals work best when they're built around what actually shifts your headspace.`,
         steps: [`Write 3 things that help you drop into a submissive headspace: a phrase, a touch, a position, the lights.`, `Write what helps you come back out gently.`, `Pick one of each to suggest.`], prompt: `What helps me drop in and come back:` },
       { type: 'reflect', min: 10, title: `Shape a full-arc scene`, why: `Your partner is planning a scene with a full arc. Your wishes for each phase make it yours too.`,
-        steps: [`Write what you'd love in the warm-up, the peak, and the cool-down.`, `Write what you'll want in aftercare.`, `Share it before they finish planning.`], prompt: `My wishes for each phase:` }
+        steps: [`Write what you'd love in the warm-up, the peak, and the cool-down.`, `Write what you'll want in aftercare.`, `Save it in Tools → My Ideal Scenes and send it before they finish planning.`], tool: 'scenes', prompt: `My wishes for each phase:` }
     ],
     partner: [
       { type: 'partner', min: 15, title: `Talk about scenes`, why: `Your partner wants to know how you like scenes to start and end. Your answers become your rituals.`,
@@ -346,7 +346,7 @@ const SUB_DYN_TASKS = {
       { type: 'solo', min: 5, title: `Find your protocol voice`, why: `Protocol phrases feel awkward at first. A little practice makes them feel like yours.`,
         steps: [`Say out loud: "Yes, {title}." "Thank you, {title}." "May I…?" "Yellow, {title}."`, `Say each 3 times. Notice how each one feels.`, `Note any that feel wrong. You can ask for different words.`], prompt: `Which felt good, and which didn't?` },
       { type: 'reflect', min: 10, title: `Imagine a protocol scene`, why: `Your partner is drafting a protocol scene. Telling them which parts appeal to you shapes it.`,
-        steps: [`Write which you'd enjoy: a greeting ritual, a position, titles, asking permission, praise.`, `Write which position would be comfortable for 5 minutes.`, `Share it before they finish planning.`], prompt: `What I'd enjoy:` }
+        steps: [`Write which you'd enjoy: a greeting ritual, a position, titles, asking permission, praise.`, `Write which position would be comfortable for 5 minutes.`, `Save it in Tools → My Ideal Scenes and send it before they finish planning.`], tool: 'scenes', prompt: `What I'd enjoy:` }
     ],
     partner: [
       { type: 'partner', min: 15, title: `Design one ritual`, module: 'dyn-protocol', why: `One meaningful ritual teaches you more than a long list of rules.`,
@@ -364,7 +364,7 @@ const SUB_DYN_TASKS = {
       { type: 'reflect', min: 10, title: `What fulfills you`, why: `Knowing which acts of service light you up helps your partner ask for the right ones.`,
         steps: [`List 5 acts of service that would feel fulfilling to you.`, `List 3 that would feel like chores, or that you'd resent.`], prompt: `Fulfilling vs. draining:` },
       { type: 'reflect', min: 10, title: `How you love to be thanked`, why: `Your partner is planning a service scene. Knowing how you like appreciation makes it land.`,
-        steps: [`Write how you'd love to be acknowledged: a word, a touch, a title, a look.`, `Write one service you'd love to do in a 10–15 minute scene.`, `Share it before they finish planning.`], prompt: `What I'd love:` }
+        steps: [`Write how you'd love to be acknowledged: a word, a touch, a title, a look.`, `Write one service you'd love to do in a 10–15 minute scene.`, `Save it in Tools → My Ideal Scenes and send it before they finish planning.`], tool: 'scenes', prompt: `What I'd love:` }
     ],
     partner: [
       { type: 'partner', min: 15, title: `What does serving mean to you?`, why: `Your partner wants to know which service fulfills you. Your honest answer protects you from burnout.`,
@@ -382,7 +382,7 @@ const SUB_DYN_TASKS = {
       { type: 'reflect', min: 10, title: `Your signal in headspace`, why: `In little space it can be hard to use adult words. A simple signal keeps you safe.`,
         steps: [`Choose a signal you could use even in headspace: a word, a stuffed toy held up, a color card.`, `Write what helps you go into little space, and what helps you come back.`], prompt: `My signal, and what helps:` },
       { type: 'reflect', min: 10, title: `Plan your cozy time`, why: `Your partner is planning a cozy scene. Your comfort list makes it feel like home.`,
-        steps: [`Write 5 things that comfort you: a story, a blanket, a show, a snack, coloring.`, `Write a gentle rule you'd like, and a reward.`, `Share it before they finish planning.`], prompt: `My comfort list:` }
+        steps: [`Write 5 things that comfort you: a story, a blanket, a show, a snack, coloring.`, `Write a gentle rule you'd like, and a reward.`, `Save it in Tools → My Ideal Scenes and send it before they finish planning.`], tool: 'scenes', prompt: `My comfort list:` }
     ],
     partner: [
       { type: 'partner', min: 15, title: `Talk as two adults`, module: 'dyn-caregiver', why: `Negotiating out of headspace protects your ability to consent.`,
@@ -400,7 +400,7 @@ const SUB_DYN_TASKS = {
       { type: 'solo', min: 10, title: `Map your own body`, why: `Knowing what you like before a scene makes it easy to say "more" or "less".`,
         steps: [`Try sensations on your own forearm and thigh: fingertips, nails, an ice cube, light pats.`, `Note which you love, which are fine, and which you dislike.`], prompt: `My map:` },
       { type: 'reflect', min: 10, title: `Words for more and less`, why: `Your partner is planning a sensation wave. Simple words for "more" and "less" let you steer it.`,
-        steps: [`Choose a word for "more", a word for "less", and remember yellow and red.`, `Write which sensations you'd love in a 10-minute scene.`, `Share both before they finish planning.`], prompt: `My words and wishes:` }
+        steps: [`Choose a word for "more", a word for "less", and remember yellow and red.`, `Write which sensations you'd love in a 10-minute scene.`, `Save them in Tools → My Ideal Scenes and send them before they finish planning.`], tool: 'scenes', prompt: `My words and wishes:` }
     ],
     partner: [
       { type: 'partner', min: 15, title: `Map what feels good`, tool: 'negotiate', why: `Every body is different. Your map matters more than any guide.`,
@@ -418,7 +418,7 @@ const SUB_DYN_TASKS = {
       { type: 'solo', min: 10, title: `Prepare your body`, why: `A ready body plays freely and gets hurt less.`,
         steps: [`Trim your nails and take off jewelry before play.`, `Stretch your shoulders, wrists, and hips.`, `Note any injuries or sore spots your partner should avoid.`], prompt: `Spots to avoid:` },
       { type: 'reflect', min: 10, title: `Imagine the chase`, why: `Your partner is planning a primal scene. Telling them what thrills you makes it yours too.`,
-        steps: [`Write what you'd love: being stalked, running, wriggling, being caught, growling back?`, `Write what's too much for now.`, `Share it before they finish planning.`], prompt: `What thrills me, and what's too much:` }
+        steps: [`Write what you'd love: being stalked, running, wriggling, being caught, growling back?`, `Write what's too much for now.`, `Save it in Tools → My Ideal Scenes and send it before they finish planning.`], tool: 'scenes', prompt: `What thrills me, and what's too much:` }
     ],
     partner: [
       { type: 'partner', min: 10, title: `Practice the tap-out`, module: 'dyn-primal', why: `A tap-out only works if it's automatic for both of you.`,
@@ -436,7 +436,7 @@ const SUB_DYN_TASKS = {
       { type: 'reflect', min: 10, title: `Notice what draws you`, why: `Feelings point to the dynamic that fits better than labels do.`,
         steps: [`Write the feelings you hope for as a submissive: safe, owned, useful, small, playful, free.`, `Which styles match those feelings?`], prompt: `The feelings I'm after:` },
       { type: 'reflect', min: 10, title: `Choose a taste to try`, why: `Your partner is planning a sampler scene. Your pick shapes it.`,
-        steps: [`Choose one style you'd love to taste for 10 minutes.`, `Write what would make it feel good, and what would make it feel off.`, `Share it before they finish planning.`], prompt: `My pick:` }
+        steps: [`Choose one style you'd love to taste for 10 minutes.`, `Write what would make it feel good, and what would make it feel off.`, `Save it in Tools → My Ideal Scenes and send it before they finish planning.`], tool: 'scenes', prompt: `My pick:` }
     ],
     partner: [
       { type: 'partner', min: 15, title: `Pick your top two together`, module: 'dyn-explore', why: `Exploring styles together helps you find what fits you both.`,

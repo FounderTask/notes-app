@@ -4,6 +4,9 @@ A private phone app for building confidence as a dominant, safely, one small ste
 
 ## What's inside
 - **Two sides:** at account creation each person chooses to learn to **Lead** (dominant) or **Follow** (submissive). The submissive side has its own 30-day path (Know Yourself → Find Your Voice → Trust & Letting Go → Small Scenes → Look Back), its own tasks for every dynamic, two extra Learn modules (The Submissive Mindset, Speaking Up as a Submissive), and a "For you, as the submissive" section in each dynamic module. Each day's partner task is the other half of the dominant's partner task for the same day, and every partner task card shows the other side's task. Invites go both ways: a submissive's invite opens a list worded for the dominant. Content lives in `sub.js`.
+- **Joining & linking (`pair.js`):** an invite opens the app itself. The partner creates their own password-locked account, already set to the right side, dynamics and wording, and Today prompts them to complete their list and send it back. Once linked, both partners can send their lists to each other at any time (sealed with the inviter's key, which the invitee keeps). Old `partner.html` links redirect into this flow, and answers started on the old partner page are carried over.
+- **My Ideal Scenes (submissive):** write dream scenes, saved privately on the phone. Each can be sent to the linked partner whenever the sub chooses, and arrives in the dominant's **Their Ideal Scenes** tool. The submissive side has no Scene Planner or Scene Timer.
+- **Ideas for the submissive (`sub-ideas.js`):** 101 ideas written for the person who follows (things to offer, ask for, and experience), in the same categories. "Add to my ideal scenes" starts a scene from any idea.
 - **Profile setup:** an optional name, one or more D/s dynamics, and where you are with your partner. Dynamics: Bedroom/Scene-Based, Protocol & Ritual, Service-Oriented, Caregiver/Little, Sensation & Impact, Primal/Playful, or Not Sure Yet (which stands alone). Change it any time under **Me**.
 - **Setup:** after creating an account: your plan → invite your partner (their list opens pre-filled with your name and dynamics) → add to Home Screen, with a clear warning that the phone can delete data otherwise. Today shows reminders to add to the Home Screen and to back up every 30 days.
 - **Backups:** locked with the account password (`safety.js`). Restore inside the app (Me), or on a new phone from the create-account page; the backup's password becomes the account password.
@@ -34,7 +37,9 @@ A private phone app for building confidence as a dominant, safely, one small ste
 | `safety.js` | Home Screen reminders, locked backups, scene timer, discreet mode |
 | `manifest-notes.json`, `notes*` | Neutral "Notes" name and icon used in discreet mode |
 | `negotiation.js` | Full limits list with phrasing for each role, and partner-link encryption |
-| `partner.html`, `partner.js` | The partner's own list (opened from an invite link) |
+| `partner.html` | Redirects older invite links into the app's join flow |
+| `pair.js` | Joining from an invite, partner linking, My Ideal Scenes / Their Ideal Scenes |
+| `sub-ideas.js` | Ideas library for the submissive side |
 | `styles.css` | Shared styles |
 | `ideas.js` | Ideas library content; add or edit activities here |
 | `dynamics.js` | Each dynamic's tasks, Learn module, negotiation items, and ongoing practices; add a new dynamic here |

@@ -129,7 +129,13 @@ function streak() {
 
 /* ---------- navigation ---------- */
 let S = { tab: 'today', sub: null, from: null };
-function go(tab, sub = null, from = null) { S = { tab, sub, from }; render(); window.scrollTo(0, 0); }
+let IDEA_RETURN = null;   // { id, y }: where the ideas list was when an idea was opened, so coming back lands there
+function go(tab, sub = null, from = null) {
+  S = { tab, sub, from }; render();
+  const ret = tab === 'ideas' && !sub && IDEA_RETURN && document.querySelector(`[data-idea="${IDEA_RETURN.id}"]`);
+  if (ret) window.scrollTo(0, IDEA_RETURN.y); else window.scrollTo(0, 0);
+  if (tab !== 'ideas' || !sub) IDEA_RETURN = null;
+}
 function back() { if (S.from) { const f = S.from; S = { ...f, from: null }; render(); } else go(S.tab); }
 
 /* ================= Views ================= */
@@ -838,7 +844,7 @@ $('#app').addEventListener('click', e => {
     const r = (D.neg[ds.ans] ??= {}); r[ds.who] = r[ds.who] === ds.v ? '' : ds.v; save();
     el.parentElement.querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.v === r[ds.who])); return;
   }
-  if (ds.idea) { ILOG = { me: 0, them: 0 }; go('ideas', ds.idea); return; }
+  if (ds.idea) { ILOG = { me: 0, them: 0 }; const y = scrollY; go('ideas', ds.idea); IDEA_RETURN = { id: ds.idea, y }; return; }
   if (ds.ifcat) { IF.cat = ds.ifcat; render(); return; }
   if (ds.ifstat) { IF.status = ds.ifstat; render(); return; }
   if (ds.fav) { const r = (D.ideas[ds.fav] ??= { fav: false, tries: [] }); r.fav = !r.fav; save(); const y = scrollY; render(); window.scrollTo(0, y); toast(r.fav ? 'Added to favorites' : 'Removed from favorites'); return; }

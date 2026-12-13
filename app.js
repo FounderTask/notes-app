@@ -971,7 +971,21 @@ checkIncoming();
 window.addEventListener('hashchange', checkIncoming);   // reply link opened while the app is already showing
 
 /* offline + install support (only works when served over http/https, not file://) */
-if ('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js').catch(() => {});
+if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+  const hadController = !!navigator.serviceWorker.controller;
+  navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then(reg => {
+    // Look for a new version whenever the app is brought back to the front (Home Screen apps stay open for days)
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) reg.update().catch(() => {}); });
+  }).catch(() => {});
+  // A new version took over: offer to load it (never reload on its own, so nothing being typed is lost)
+  navigator.serviceWorker.addEventListener('controllerchange', () => {
+    if (!hadController || $('#updateBar')) return;
+    const b = document.createElement('button'); b.id = 'updateBar'; b.className = 'update-bar';
+    b.innerHTML = '✨ A new version of the app is ready. <b>Tap to update</b>';
+    b.onclick = () => { save(); setTimeout(() => location.reload(), 300); };
+    document.body.appendChild(b);
+  });
+}
 
 initExtras();
 boot();

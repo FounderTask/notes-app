@@ -2,6 +2,15 @@
    One concrete moment showing what the idea looks like in real life. Shown on each idea's page.
    IDEA_EX: the leading side (ideas.js). SUB_IDEA_EX: the following side (sub-ideas.js). */
 const IDEA_EX = {
+  'service-weekend': `Saturday starts with them kneeling by the bed with your coffee. All weekend you just say what you want, and it appears: lunch, a bath, your shoes, a drink. Sunday night you take off their collar and run them a bath.`,
+  'knees-evening': `They crawl in with your drink, kneel while you eat, and follow you to the living room on their knees. When you finally say "Up," they're flushed and glowing.`,
+  'strict-inspection': `You run a finger along the shelf and hold it up. "Dust. Again, and that's two strokes." The third time it's spotless, and you tell them so.`,
+  'strict-little-day': `"No more cookies without asking." At 3pm you find crumbs and say, "Corner, five minutes." At bedtime you tuck them in and tell them how good they were the rest of the day.`,
+  'little-weekend': `Saturday is pancakes, cartoons, a park and a bath with bubbles. Sunday evening you sit together as adults and ask, "How was that for you?"`,
+  'cg-discipline': `"You stayed up past bedtime again. Over my knee." Ten firm swats, then you pull them into a hug: "All forgiven. I love you."`,
+  'control-day': `7am: "Grey sweater, hair up." 12pm: "Salad, and send a photo." 6pm: "Home, shower, kneel by the bed." They report back every time.`,
+  'plug-outing': `Halfway through dinner you lean across the table and ask quietly, "How does it feel?" They go pink and whisper, "Full, {title}."`,
+  'degradation-moderate': `They kneel on the floor while you sit on the couch. "Ask for it." "Please may I have a drink, {title}?" You hand it down. "Thank you, {title}." "Good toy."`,
   'kneel-show': `You drop a cushion by your feet and say, "Kneel here until the credits roll." Halfway through, you rest a hand on their head and murmur "Color?" They whisper "Green."`,
   'inspection': `"Stand. Hands behind your back." You circle them slowly, lift their chin with one finger, and say, "Shoulders back. That's better. You look beautiful like this."`,
   'permission-evening': `They hover by the couch until they catch your eye: "May I sit, {title}?" You let them wait a beat, then say, "Yes, you may. Next to me."`,
@@ -241,6 +250,16 @@ const IDEA_EX = {
 };
 
 const SUB_IDEA_EX = {
+  's-service-weekend': `From the first coffee on Saturday to lights out on Sunday, everything they need just appears. By Sunday night you're tired, proud, and floating.`,
+  's-knees-evening': `You crawl in with their drink, kneel while they eat, and follow them to the living room on your knees. When they finally say "Up," you're glowing.`,
+  's-strict-inspection': `They run a finger along the shelf and hold it up. "Dust. Again." The third time it's spotless, and the praise feels earned.`,
+  's-strict-little-day': `You sneak a cookie and get caught. "Corner, five minutes." At bedtime they tuck you in and tell you how good you were the rest of the day.`,
+  's-little-weekend': `Saturday is pancakes, cartoons, the park and a bubble bath. Sunday evening you sit together as adults and talk about how it felt.`,
+  's-cg-discipline': `"You stayed up past bedtime again. Over my knee." Ten firm swats, then they pull you into a hug: "All forgiven." You cry a little and feel lighter.`,
+  's-control-day': `7am: "Grey sweater, hair up." 12pm: "Salad, and send a photo." 6pm: "Home, shower, kneel by the bed." You don't decide a single thing all day.`,
+  's-plug-out': `Halfway through dinner they lean across the table and ask quietly, "How does it feel?" You go pink and whisper, "Full, {title}."`,
+  's-degradation': `You kneel on the floor while they sit above you. "Ask for it." "Please may I have a drink, {title}?" They hand it down. "Thank you, {title}." "Good toy."`,
+  's-degradation-intense': `Your dinner goes in a bowl on the floor and you eat it on your knees while they call you every name on your list. Afterward they lift you onto the couch and hold you for a long time.`,
   's-kneel-show': `You put a cushion by their feet and ask, "May I kneel for this episode?" By the end you've forgotten what the show was about.`,
   's-greeting': `When their key turns, you meet them at the door, kneel for a breath, and kiss their hand: "Welcome home, {title}."`,
   's-ask-permission': `You hover by the couch and catch their eye. "May I sit, {title}?" They let you wait a moment before saying, "Yes, beside me."`,

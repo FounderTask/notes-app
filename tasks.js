@@ -130,7 +130,7 @@ const DAYS = [
   { day: 13, week: 2,
     p: { type: 'solo', min: 10, title: `What to avoid`, module: 'highrisk',
       why: `Without a community to warn you, knowing the high-risk activities is your safety net.`,
-      steps: [`Read "High-Risk Activities to Avoid".`, `Note anything that surprised you.`],
+      steps: [`Read "High-Risk Activities to Avoid for Beginners".`, `Note anything that surprised you.`],
       prompt: `What surprised me:` },
     q: { type: 'partner', min: 15, title: `What do you hope to feel?`,
       why: `Activities are just tools. The feelings behind them are what you're really leading toward.`,

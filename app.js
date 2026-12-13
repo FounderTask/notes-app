@@ -657,7 +657,7 @@ V.ideas = () => {
       <div class="tx"><b>${esc(g(i.title))}${r.fav ? ' <span style="color:var(--yellow)">★</span>' : ''}</b><small>${lvlDots(i.level)} · ${ideaTime(i)}${r.tries.length ? ` · tried ${r.tries.length}×` : ''}</small></div>
       <div class="chev">›</div></div>`; }).join('')}</div>`
     : `<p class="subtle" style="text-align:center;margin-top:24px">Nothing here with these filters.</p>`}
-  <div class="callout warn"><strong>Not included on purpose</strong>Breath play, anything on the neck, and suspension. See "High-Risk Activities to Avoid" in Learn.</div>`;
+  <div class="callout warn"><strong>Not included on purpose</strong>Breath play, anything on the neck, and suspension. See "High-Risk Activities to Avoid for Beginners" in Learn.</div>`;
 };
 
 /* ---------- Signals at a glance: a traffic-light infographic ---------- */

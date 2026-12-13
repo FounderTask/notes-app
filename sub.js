@@ -127,7 +127,7 @@ const SUB_DAYS = [
   { day: 13, week: 2,
     p: { type: 'solo', min: 10, title: `What to avoid`, module: 'highrisk',
       why: `Some activities carry risks that even careful partners can't remove. Knowing them helps you say no with confidence.`,
-      steps: [`Read "High-Risk Activities to Avoid".`, `Note anything you'd seen online that surprised you.`],
+      steps: [`Read "High-Risk Activities to Avoid for Beginners".`, `Note anything you'd seen online that surprised you.`],
       prompt: `What surprised me:` },
     q: { type: 'partner', min: 15, title: `What do you hope to feel?`, tool: 'negotiate',
       why: `Activities are just tools. The feelings behind them are what your partner is leading you toward.`,

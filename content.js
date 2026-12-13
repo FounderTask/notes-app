@@ -215,7 +215,7 @@ const MODULES = [
     why: 'The kidneys sit close to the surface of the lower back and can be injured by impact.' }
 },
 {
-  id: 'highrisk', title: 'High-Risk Activities to Avoid', blurb: 'Breath play, choking, and other things that aren\'t beginner territory.',
+  id: 'highrisk', title: 'High-Risk Activities to Avoid for Beginners', blurb: 'Breath play, choking, and other things that aren\'t beginner territory.',
   body: `
   <div class="callout danger"><strong>Breath play and choking</strong>There's no reliably safe way to restrict someone's breathing or press on their neck. Pressure on the neck can cause loss of consciousness in seconds, damage to the carotid arteries, stroke, and death, sometimes hours later. Experienced educators widely consider it among the most dangerous activities in kink. This app won't teach techniques for it. If it comes up, talk about the desire behind it (being overpowered, vulnerability, intensity) and find other ways to create that feeling, like a hand resting on the collarbone or firmly holding their wrists.</div>
   <h3>Also not for beginners</h3>

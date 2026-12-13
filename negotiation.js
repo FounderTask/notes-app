@@ -243,7 +243,7 @@ function negCats(dynIds) {
   return { ...Object.fromEntries(withNeg.filter(d => dynIds.includes(d.id)).map(sec)), ...NEG_CORE,
            ...Object.fromEntries(withNeg.filter(d => !dynIds.includes(d.id)).map(sec)) };
 }
-const HIGH_RISK_NOTE = `<div class="callout danger" style="margin:8px 0 0"><strong>Serious risk</strong>These carry risks that technique can't remove. Read "High-Risk Activities to Avoid" in Learn before saying yes.</div>`;
+const HIGH_RISK_NOTE = `<div class="callout danger" style="margin:8px 0 0"><strong>Serious risk</strong>These carry risks that technique can't remove. Read "High-Risk Activities to Avoid for Beginners" in Learn before saying yes.</div>`;
 
 /* One collapsible category of answer rows. getAns(key) / getNote(key) read from whichever list is shown. */
 const negRow = (it, who, ans, note) => `

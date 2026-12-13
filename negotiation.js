@@ -207,13 +207,13 @@ const exampleOf = key => g(ROLE[key]?.[2] || '');
    (feminine, masculine, or neutral). Tokens in content are filled in from the dominant's wording
    (titles, Dom/Domme) and the submissive's (body words). Partners are "they/them" in sentences. */
 const GENDERS = [['woman', 'Woman', 'f'], ['man', 'Man', 'm'], ['nonbinary', 'Non-binary', null], ['genderfluid', 'Genderfluid', null], ['self', 'Self-describe', null], ['na', 'Prefer not to say', 'n']];
-const FORMS = [['f', 'Feminine', `Ma'am, Domme`], ['m', 'Masculine', 'Sir, Dom'], ['n', 'Neutral', 'Mx, dominant']];
+const FORMS = [['f', 'Feminine', `Ma'am, Domme`], ['m', 'Masculine', 'Sir, Dom'], ['n', 'Neutral', 'Mx, Dominant']];
 let GENDER = { d: 'n', s: 'n' };
 const G_WORDS = {
   titles: { f: `Ma'am, Miss, or Mistress`, m: `Sir or Master`, n: `Sir, Ma'am, Mx, or a title of your own` },
   title: { f: `Ma'am`, m: `Sir`, n: `Mx` },
   cg: { f: `Mommy`, m: `Daddy`, n: `a caregiver name you both like` },
-  dom: { f: `Domme`, m: `Dom`, n: `dominant` },
+  dom: { f: `Domme`, m: `Dom`, n: `Dominant` },
   chest: { f: `breasts`, m: `chest`, n: `chest` }
 };
 const TOKEN_WHO = { titles: 'd', title: 'd', cg: 'd', dom: 'd', chest: 's' };

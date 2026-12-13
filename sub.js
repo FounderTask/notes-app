@@ -478,7 +478,7 @@ const SUB_MODULES = [
     <li><strong>Your limits are not negotiable downward by pressure.</strong> A good partner never makes you feel you have to "earn" a no.</li>
     <li><strong>Your feedback shapes the dynamic.</strong> Your partner can't read your mind. What you tell them is how they learn to lead you well.</li>
   </ul>
-  <h3>What you deserve from a dominant</h3>
+  <h3>What you deserve from a Dominant</h3>
   <ul><li>Patience while you learn, and while they do</li><li>Check-ins, aftercare, and respect for your signals every single time</li><li>A relationship that is equal outside the dynamic you've agreed on</li><li>Never being punished for using a safeword or setting a limit</li></ul>
   <h3>Common traps</h3>
   <ul>

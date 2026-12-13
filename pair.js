@@ -50,7 +50,7 @@ function joinSummary() {
   const ds = (OB.dyns || []).map(dynById).filter(Boolean);
   return `<div class="card hero-q" style="margin-top:8px">
     <div class="eyebrow eq">💌 ${nm} invited you</div>
-    <p style="margin:8px 0 0;font-size:15px">You're joining as the <b>${j.as === 'd' ? 'dominant' : 'submissive'}</b>${ds.length ? `, exploring ${ds.map(d => `<b>${d.emoji} ${d.name}</b>`).join(' + ')}` : ''}. Create a password so everything you write stays private on this phone.</p>
+    <p style="margin:8px 0 0;font-size:15px">You're joining as the <b>${j.as === 'd' ? 'Dominant' : 'submissive'}</b>${ds.length ? `, exploring ${ds.map(d => `<b>${d.emoji} ${d.name}</b>`).join(' + ')}` : ''}. Create a password so everything you write stays private on this phone.</p>
     <p style="margin:8px 0 0;font-size:14px;color:var(--muted)">Next, you'll fill in your own list of yes, maybe and no, and send it to ${nm} when you're ready. You'll also get your own 30-day path.</p>
   </div>`;
 }

@@ -70,7 +70,7 @@ const DYNAMICS = [
     id: 'dyn-service', title: 'Your Dynamic: Service', blurb: 'Receiving service well, without exploiting it.',
     body: `
     <p>For a service-oriented submissive, doing things for you (making your coffee, running your bath, preparing your clothes) is an expression of devotion and a source of real fulfillment. Your job is to <em>receive</em> it well.</p>
-    <h3>The dominant's skills in service</h3>
+    <h3>The Dominant's skills in service</h3>
     <ul>
       <li><strong>Clear requests:</strong> specific, with standards. "Coffee, oat milk, in the blue mug, by 8" is easier to serve than "make me coffee."</li>
       <li><strong>Noticing:</strong> acknowledge every act of service. Unnoticed service feels like chores.</li>
@@ -97,7 +97,7 @@ const DYNAMICS = [
   module: {
     id: 'dyn-caregiver', title: 'Your Dynamic: Caregiver / Little', blurb: 'Nurturing authority, gentle rules, and protecting consent in headspace.',
     body: `
-    <p>In a Caregiver/little (CG/l) dynamic between consenting adults, the dominant takes a protective, guiding role, and the submissive gets to let go into a younger, playful, cared-for headspace ("little space"). It's mostly about comfort, structure, and nurture.</p>
+    <p>In a Caregiver/little (CG/l) dynamic between consenting adults, the Dominant takes a protective, guiding role, and the submissive gets to let go into a younger, playful, cared-for headspace ("little space"). It's mostly about comfort, structure, and nurture.</p>
     <h3>The caregiver's skills</h3>
     <ul>
       <li><strong>Warm firmness:</strong> gentle but consistent. "It's bedtime now" said kindly and meant.</li>
@@ -126,7 +126,7 @@ const DYNAMICS = [
   module: {
     id: 'dyn-sensation', title: 'Your Dynamic: Sensation & Impact', blurb: 'Pacing sensation, warming up, and reading the body.',
     body: `
-    <p>Sensation-focused dynamics center physical experience: soft to sharp, warm to cold, light to intense. As the dominant, you're the conductor, controlling pace, contrast, and intensity.</p>
+    <p>Sensation-focused dynamics center physical experience: soft to sharp, warm to cold, light to intense. As the Dominant, you're the conductor, controlling pace, contrast, and intensity.</p>
     <h3>Principles of good sensation play</h3>
     <ul>
       <li><strong>Contrast:</strong> alternating soft and sharp, or warm and cool, makes each sensation stronger.</li>
@@ -314,7 +314,7 @@ const DYN_TASKS = {
       { type: 'reflect', min: 10, title: `Finding your dynamic`, module: 'dyn-explore', why: `Seeing the options helps you notice what genuinely draws you.`,
         steps: [`Read "Finding Your Dynamic".`, `Privately pick your top 2 styles and write why.`], prompt: `My top 2, and why:` },
       { type: 'reflect', min: 10, title: `Notice what draws you`, why: `Feelings point to the dynamic that fits better than labels do.`,
-        steps: [`Write the feelings you hope for as a dominant: in control, protective, admired, playful, nurturing.`, `Which styles match those feelings?`], prompt: `The feelings I'm after:` },
+        steps: [`Write the feelings you hope for as a Dominant: in control, protective, admired, playful, nurturing.`, `Which styles match those feelings?`], prompt: `The feelings I'm after:` },
       { type: 'solo', min: 15, title: `Plan a sampler scene`, tool: 'plan', why: `A small sample of a style is the best way to learn whether it fits.`,
         steps: [`Open Tools → Plan a Scene.`, `Plan 10 minutes sampling one style you're both curious about, using only "Both yes" activities.`], prompt: `My sampler scene:` }
     ],

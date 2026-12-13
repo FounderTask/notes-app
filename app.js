@@ -235,7 +235,7 @@ function onboarding() {
     ${create && OB.legacy ? `<div class="callout good"><strong>We found your progress from before</strong>It'll be kept and locked with your new password.</div>` : ''}
     ${OB.join ? joinSummary() : ''}
     ${create && !OB.join ? `<div class="section-label" style="margin-left:0">I'm learning to…</div>
-    ${[['d', '🧭', 'Lead', 'I want to be the dominant, and take the lead safely.'], ['s', '🕊️', 'Follow', 'I want to be the submissive, and let go with confidence.']].map(([r, e, n, d]) => `
+    ${[['d', '🧭', 'Lead', 'I want to be the Dominant, and take the lead safely.'], ['s', '🕊️', 'Follow', 'I want to be the submissive, and let go with confidence.']].map(([r, e, n, d]) => `
       <button class="opt ${OB.role === r ? 'on' : ''}" data-ob-role="${r}" aria-pressed="${OB.role === r}">
         <span class="opt-emoji">${e}</span><span class="opt-tx"><b>${n}</b><small>${d}</small></span><span class="opt-check">${OB.role === r ? '✓' : ''}</span>
       </button>`).join('')}

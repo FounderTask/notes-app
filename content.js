@@ -1,11 +1,11 @@
 /* ---------------- Learning content ---------------- */
 const MODULES = [
 {
-  id: 'mindset', title: 'The Dominant Mindset', blurb: 'What being dominant actually means, and the responsibility that comes with it.',
+  id: 'mindset', title: 'The Dominant Mindset', blurb: 'What being Dominant actually means, and the responsibility that comes with it.',
   body: `
   <p>Dominance in a D/s dynamic isn't about being harsh, cold, or "taking" anything. Your partner <em>gives</em> you control over specific, agreed-upon things for a specific stretch of time. You hold that trust, and holding it well is the whole job.</p>
   <h3>Leading means paying attention</h3>
-  <p>The best dominants watch their partner more closely than anyone else in the room. You're steering the scene, and you're also the person responsible for noticing when something is off. A sub can only let go as far as they trust you to catch them.</p>
+  <p>The best Dominants watch their partner more closely than anyone else in the room. You're steering the scene, and you're also the person responsible for noticing when something is off. A sub can only let go as far as they trust you to catch them.</p>
   <h3>Core principles</h3>
   <ul>
     <li><strong>Your authority comes from consent.</strong> It covers only what was agreed, and only for as long as your partner keeps agreeing.</li>
@@ -14,10 +14,10 @@ const MODULES = [
     <li><strong>You have limits too.</strong> You can say no to things, stop a scene, and use a safeword yourself.</li>
     <li><strong>Never play angry, drunk, or high.</strong> Impaired judgment and real anger don't belong in a dynamic built on control.</li>
   </ul>
-  <div class="callout good"><strong>Reframe</strong>A dominant who stops when something feels off is showing more control, not less.</div>
+  <div class="callout good"><strong>Reframe</strong>A Dominant who stops when something feels off is showing more control, not less.</div>
   <h3>Persona vs. person</h3>
   <p>You can take on a stern or commanding persona during a scene. Outside the agreed time and areas, you're equal partners. D/s that slides into controlling money, friends, clothing, or decisions without explicit, ongoing agreement isn't D/s anymore. That's a warning sign (see <em>Red Flags</em>).</p>`,
-  quiz: { q: 'Where does a dominant\'s authority in a scene come from?', opts: ['Being naturally assertive', 'The partner\'s ongoing, informed consent', 'Experience and skill', 'Their role in the relationship'], a: 1,
+  quiz: { q: 'Where does a Dominant\'s authority in a scene come from?', opts: ['Being naturally assertive', 'The partner\'s ongoing, informed consent', 'Experience and skill', 'Their role in the relationship'], a: 1,
     why: 'Authority in D/s is granted. It only covers what was agreed, and it can be withdrawn at any time.' }
 },
 {
@@ -88,7 +88,7 @@ const MODULES = [
   <h3>When a safeword is used</h3>
   <ol>
     <li><strong>Stop immediately.</strong> Don't finish the stroke or the sentence.</li>
-    <li>Drop the dominant persona and use your normal voice.</li>
+    <li>Drop the Dominant persona and use your normal voice.</li>
     <li>Release any restraints. Remove any blindfold or gag.</li>
     <li>Ask simply: "What do you need?" Don't ask "why?" yet.</li>
     <li>Give comfort and aftercare as they want it.</li>
@@ -300,13 +300,13 @@ const MODULES = [
   </ul>
   <div class="callout danger"><strong>If this sounds familiar</strong>If you're afraid of your partner, or feel you can't say no, that's not D/s. In the US, the National Domestic Violence Hotline is 1-800-799-7233. Outside the US, look up your local domestic violence helpline.</div>
   <div class="callout"><strong>If you notice it in yourself</strong>Noticing is the first step. Pause the dynamic, talk honestly with your partner, and consider a kink-aware therapist.</div>`,
-  quiz: { q: 'Which of these is a healthy sign?', opts: ['Your partner feels guilty after using their safeword', 'Hard limits get "tested" occasionally to build trust', 'Either of you can stop or renegotiate without consequences', 'The dominant makes all decisions in the relationship by default'], a: 2,
+  quiz: { q: 'Which of these is a healthy sign?', opts: ['Your partner feels guilty after using their safeword', 'Hard limits get "tested" occasionally to build trust', 'Either of you can stop or renegotiate without consequences', 'The Dominant makes all decisions in the relationship by default'], a: 2,
     why: 'Being able to stop or renegotiate freely is what separates D/s from coercion.' }
 },
 {
   id: 'learning', title: 'Keep Learning Without a Community', blurb: 'Ways to grow your skills safely on your own.',
   body: `
-  <h3>Books often recommended to new dominants</h3>
+  <h3>Books often recommended to new Dominants</h3>
   <ul>
     <li><em>The New Topping Book</em> by Dossie Easton &amp; Janet W. Hardy</li>
     <li><em>SM 101</em> by Jay Wiseman</li>

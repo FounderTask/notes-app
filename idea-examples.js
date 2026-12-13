@@ -83,7 +83,7 @@ const IDEA_EX = {
   'praise-shower': `They lie with their head in your lap while you list everything you're proud of: how they spoke up, how they knelt, how they trusted you.`,
   'confession': `They kneel, look up at you, and say, "I've always wanted you to tie me up and make me wait." You stroke their hair. "Thank you for telling me."`,
   'teach-begging': `"Please?" "That was lazy. Again." "Please, {title}, I need you." "Better. Once more, like you mean it."`,
-  'degradation-words': `In the heat of it, you lean down and use exactly the names they wrote on their yes list, and watch their face burn.`,
+  'degradation-words': `In the heat of it, you lean down and call them your desperate little toy, then make them say it back. Their face burns.`,
   'embarrassing-tasks': `"Stand in front of the mirror and tell yourself what you want me to do to you. Out loud." They go scarlet, and do it.`,
   'countdown': `"When I get to zero, you can come. Ten… nine… eight…" Then you pause at three for a very long time.`,
   'whisper-later': `At the dinner party you lean in while passing the salt and whisper exactly what you'll do when you get home. They can't look at you for the rest of the night.`,
@@ -112,7 +112,7 @@ const IDEA_EX = {
   'forced-orgasms': `Tied down, the wand pressed against them, they come once, and you don't move it. "Again," you say.`,
   'denial-week': `Monday you tease them for ten minutes and leave them wanting. By Friday they're texting "please" at lunch. Sunday night you finally say yes.`,
   'oral-command': `You sit back on the couch, look at the floor in front of you, and say, "Kneel." They know exactly what comes next.`,
-  'rough-sex': `You pin them against the wall, fist a hand in their hair, and take them hard and fast, exactly as you both agreed.`,
+  'rough-sex': `You pin them against the wall, fist a hand in their hair, and take them hard and fast while they cling to your shoulders.`,
   'tied-sex': `Wrists cuffed to the headboard, they can only lie there and take what you give them, at your pace.`,
   'mirror-sex': `Bent over the dresser in front of the mirror, you lift their chin: "Watch. Don't look away."`,
   'strip-command': `You sit on the bed. "Shirt." They take it off. You wait a long beat. "Now the rest. Slowly."`,
@@ -231,7 +231,7 @@ const IDEA_EX = {
   'objectification': `"You're my table tonight." They kneel still with a tray on their back while you eat dinner, and you talk about them as if they weren't there.`,
   'read-fantasy': `They kneel and read from a folded page, voice shaking: "I want you to wake me up already tied…" You listen to every word.`,
   'public-call': `You call while they're in line at the bank: "When you get home, you're going straight over my knee." "…Yes, {title}."`,
-  'cnc-scene': `It plays out exactly as you scripted it on Tuesday: they fight, they say "no" and "stop," and you don't stop, until they say "Pineapple," and you stop instantly.`,
+  'cnc-scene': `You catch them in the dark hallway and pin their wrists to the wall. They twist, shove at your chest and hiss, "No, let go of me," and you hold on and walk them to the bedroom while they fight you every step.`,
   'vampire': `Lights low, you circle them, breathe against their wrist, and sink your teeth slowly into their shoulder.`,
   'tpe-weekend': `All weekend you decide: pancakes for breakfast, the blue dress, a walk at noon, play at 4. They just say "Yes, {title}."`,
   'bedtime-week': `"Bed by 10:30 this week." Every night at 10:29: "In bed, {title}." "Good. Sleep well."`,
@@ -295,7 +295,7 @@ const SUB_IDEA_EX = {
   's-stuffie': `"This is Mr Buttons. He's very brave." Your caregiver shakes his paw solemnly and tucks him in with you every night.`,
   's-cuddle-movie': `Blanket, popcorn, and a cartoon about a lost dog. You fall asleep on their chest before the end.`,
   's-bath-time': `Bubbles up to your chin, a rubber duck, and their fingers working shampoo into your hair while you hum.`,
-  's-good-girl': `You told them "good girl" makes you melt. That night they say it three times, and each time you fold a little more.`,
+  's-good-girl': `They stroke your hair and murmur, "Good girl." They say it twice more that night, and each time you fold a little more.`,
   's-lunchbox': `You open your lunch at work: a sandwich cut into triangles, an apple, and a note: "Drink your water. Proud of you."`,
   's-little-signal': `You hold up your stuffie and they stop at once, kneel down, and ask, "What do you need?" It worked, and you weren't even upset.`,
   's-headspace-return': `After little time: a glass of water, your own hoodie, ten minutes on the couch, then, "How are you feeling, as you?"`,
@@ -310,7 +310,7 @@ const SUB_IDEA_EX = {
   's-say-it': `You wrote it on your phone first, then say it out loud: "I'd love it if you held me down tonight." They say, "Thank you for telling me."`,
   's-beg': `"Please?" "Again, nicely." "Please, {title}, I need you." "Better." Your face is burning, and you've never wanted anything more.`,
   's-praise-list': `Your list: "good girl," "I'm proud of you," "you're doing so well," "mine." Never: "slut." They pin it inside the wardrobe.`,
-  's-dirty-talk': `You whisper one word from your yes list in their ear. They raise an eyebrow, and the rest of the night is very different.`,
+  's-dirty-talk': `You whisper, "I want you to use me," in their ear. They raise an eyebrow, and the rest of the night is very different.`,
   's-mantra': `Kneeling, you repeat after them: "I'm safe. I'm theirs. I'm good." By the tenth time your shoulders have dropped.`,
   's-orgasm-ask': `"Please, can I?" "No." You hold on, shaking. "Please, {title}…" "Now." It's the best one in months.`,
   's-letter': `You write two pages about why you want to kneel for them and slide it under their coffee cup in the morning.`,
@@ -366,7 +366,7 @@ const SUB_IDEA_EX = {
   's-scent-shirt': `You wear their slept-in T-shirt all day. Every time you catch their scent, you text them a heart.`,
   's-read-fantasy': `You kneel and read from a folded page, your voice shaking: "I want you to wake me up already tied…"`,
   's-yes-only': `For an hour your whole vocabulary is "Yes, {title}." By the end, your busy mind has gone completely still.`,
-  's-cnc': `It plays out exactly as you scripted it on Tuesday: you fight, you say "no," and they don't stop, until you say "Pineapple," and everything stops at once.`,
+  's-cnc': `They catch you in the dark hallway and pin your wrists to the wall. You shove at their chest and say, "No, let go of me," and they hold on and walk you to the bedroom while you fight them every step.`,
   's-vampire': `Lights low, they circle you, breathe against your wrist, and sink their teeth slowly into your shoulder.`,
   's-tpe-weekend': `All weekend you don't decide a thing: what you eat, what you wear, where you go. By Sunday you feel lighter than you have in months.`,
   's-bedtime-week': `10:29 every night: "In bed, {title}." 10:30: "Good. Sleep well." You sleep better all week.`,
@@ -375,7 +375,7 @@ const SUB_IDEA_EX = {
   's-denial-fortnight': `Day nine and you're desperate. Day fourteen, they make it worth every single day.`,
   's-used': `You kneel still with a tray on your back while they eat dinner and talk about you as if you weren't there.`,
   's-new-place': `"The kitchen counter," you suggest. They lift you onto it, and you'll never look at it the same way.`,
-  's-humiliation-intense': `In the heat of it they use every harsh word from your list, and you feel it everywhere. Afterward they hold you and say, "You're precious to me."`,
+  's-humiliation-intense': `They press your face into the pillow and tell you exactly how pathetic and desperate you look, and you feel it everywhere. Afterward they hold you and say, "You're precious to me."`,
   's-embarrassing-tasks': `"Crawl to me. Slowly. Tell me what you want while you do it." Your face is on fire the whole way across the room.`,
   's-forced-orgasms': `You come once, and they don't stop. Twice. By the third you're shaking and tap twice, and they hold you while you come down.`,
   's-bite-marks': `In the morning you count five purple bites along your hip and smile every time your jeans brush against them.`,
@@ -384,3 +384,8 @@ const SUB_IDEA_EX = {
 
 for (const i of IDEAS) i.ex ??= IDEA_EX[i.id];
 for (const i of SUB_IDEAS) i.ex ??= SUB_IDEA_EX[i.id];
+
+/* Intense ideas, and scenes built on words or roleplay, start their safety notes with a full conversation beforehand */
+const TALK_FIRST = `Before you try it, talk the whole scene through at length, outside the moment: exactly what will happen, what's off limits, your safeword and signals, and the aftercare you'll each want.`;
+const TALK_FIRST_ALSO = new Set(['light-humiliation', 's-degrade-light', 'rough-sex', 'interrogation', 'teacher-student', 'boss-employee', 's-student', 's-dirty-talk', 'teach-begging', 's-beg']);
+for (const i of [...IDEAS, ...SUB_IDEAS]) if (i.level === 3 || TALK_FIRST_ALSO.has(i.id)) i.safety = [TALK_FIRST, ...(i.safety || [])];
